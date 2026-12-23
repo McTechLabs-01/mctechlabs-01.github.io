@@ -308,8 +308,8 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
   <article class="fcard"><span class="tag">FLAGSHIP · 2026.12.20.2</span><h3>McOS on Linux</h3>
    <p>The regular McOS now. Folded-ribbon logo everywhere, direct kernel boot with GRUB out of the normal path, hold-power menu, Roblox in the Store, and a Boot Manager built to look expensive. Honest status: still being made faster on real hardware — that's the mission, not a footnote.</p>
    <a class="go" href="#/project/mcos-on-linux">Open McOS page →</a> &nbsp; <a class="go" href="https://getmcos.lovable.app" target="_blank" rel="noopener">Download at getmcos ↗</a></article>
-  <article class="fcard"><span class="tag pink">BROWSER · 4.1.1</span><h3>Arro Browser</h3>
-   <p>Wave Falcon logo that recolors with your accent — even in the Windows taskbar. Profiles, password manager, tab sleeping, Arro Shield, mouse gestures.</p>
+  <article class="fcard"><span class="tag pink">BROWSER · 4.1.4</span><h3>Arro Browser</h3>
+   <p>Wave Falcon logo that recolors with your accent — 4.1.4 restarts itself so even the pinned Windows taskbar icon updates. Jack tested it: works! Profiles, password manager, tab sleeping, Arro Shield, mouse gestures.</p>
    <a class="go" href="#/project/arro-browser">Open Arro page →</a></article>
   <article class="fcard"><span class="tag cyan">NEW · 1.0.1</span><h3>McIsland</h3>
    <p>Dynamic Island for Windows: music, timer, battery, weather and clipboard in one smooth-expanding island. 1.0.1 fixed the clipping.</p>
@@ -325,7 +325,7 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
 
 <section id="projects" class="reveal">
  <span class="kick">Try Products — the full catalogue</span><h2>All of our projects.<br>Yes, <span style="color:var(--pink)">all</span> of them.</h2>
- <p class="sub">From the original site's McOS 2.1 and Nova Browser to today's Arro 4.1.1 and McBoot. Filter by family — statuses are honest, including the legacy and the not-yet-finished.</p>
+ <p class="sub">From the original site's McOS 2.1 and Nova Browser to today's Arro 4.1.4 and McBoot. Filter by family — statuses are honest, including the legacy and the not-yet-finished.</p>
  <div class="filters" id="catFilters" role="group" aria-label="Filter projects by category"></div>
  <div class="grid" id="projGrid"></div>
 </section>
@@ -400,10 +400,10 @@ var PROJECTS=[
 {name:"McOS on Linux",cat:"McOS",ver:"2026.12.20.2",cls:"",status:"live",st:"Live download",desc:"The main McOS: a full desktop for old PCs and the people who love them. Folded-ribbon logo, premium Boot Manager, direct kernel boot, hold-power menu, Store with Roblox. Speed on real hardware is the ongoing boss fight.",link:"https://getmcos.lovable.app",linkT:"Get McOS ↗"},
 {name:"getmcos",cat:"McOS",ver:"Web",cls:"pink",status:"live",st:"Live",desc:"The McOS website: accounts, Cloud Files, devices, product keys, activation, downloads and the admin-run changelog. Where every McOS release lands first.",link:"https://getmcos.lovable.app",linkT:"Visit ↗"},
 {name:"McOS Home",cat:"Windows apps",ver:"1.3.0",cls:"",status:"live",st:"Live",desc:"The all-in-one Windows hub: account, Cloud Files, Notes, Photos, Devices, USB Maker, USB Doctor, Keys, News and Support — slim icon rail, icons in the vertical middle, auto-updates."},
-{name:"Arro Browser",cat:"Browsers",ver:"4.1.1",cls:"pink",status:"live",st:"Published stable",link:"https://arroupdates.lovable.app/api/public/installer/stable/4.1.1/Arro-Browser-Setup-4.1.1.exe",linkT:"Download Arro 4.1.1 ↗",desc:"Our browser, mega-packed: workspaces, vertical tabs, tab sleeping, profiles with a “Who's using Arro?” picker, password manager, Arro Shield, gestures — and the Wave Falcon logo that recolors with your accent."},
+{name:"Arro Browser",cat:"Browsers",ver:"4.1.4",cls:"pink",status:"live",st:"Published stable",link:"https://arroupdates.lovable.app/api/public/installer/stable/4.1.4/Arro-Browser-Setup-4.1.4.exe",linkT:"Download Arro 4.1.4 ↗",desc:"Our browser, mega-packed: workspaces, vertical tabs, tab sleeping, profiles with a “Who's using Arro?” picker, password manager, Arro Shield, gestures — and the Wave Falcon logo that recolors with your accent — 4.1.4 restarts itself on accent change so even the pinned taskbar icon updates. Tested: works!"},
 {name:"McIsland",cat:"Windows apps",ver:"1.0.1",cls:"",status:"beta",st:"Fresh",desc:"Dynamic Island for Windows. Music, timer, battery, weather and clipboard in one island that expands buttery-smooth. 1.0.1 fixed the half-cut-off clipping."},
 {name:"McBoot",cat:"Windows apps",ver:"1.0.0",cls:"",status:"beta",st:"Test on yours first",desc:"Change your Windows boot logo and spinner in one all-auto app — smooth McOS badge animation, fun presets, typed-confirm apply, one-tap Restore. No manual blue-screen Secure Boot stuff in Easy Auto mode."},
-{name:"McOS Live",cat:"Windows apps",ver:"1.1 Seasons",cls:"",status:"live",st:"Tested on Windows",desc:"Live wallpapers for Windows, the friendly way: all 29 designs animated across every season, auto-season opt-in (off by default, so nobody gets mad), resource-friendly pausing."},
+{name:"McOS Live",cat:"Windows apps",ver:"1.1.1 Christmas",cls:"",status:"live",st:"Tested on Windows",desc:"Live wallpapers for Windows, the friendly way: all 30 designs animated across every season — including the Christmas Eve Eve card with falling snow, auto-season opt-in (off by default, so nobody gets mad), resource-friendly pausing."},
 {name:"USB Maker",cat:"Windows apps",ver:"1.8 → Home",cls:"grey",status:"legacy",st:"Merged into McOS Home",desc:"The fast, stable bootable-USB maker that retired Rufus in this house. Now lives inside McOS Home, with ISO Library, SHA-256 verification and USB Doctor for corrupted drives."},
 {name:"McOS Games + Turbo",cat:"Games",ver:"1.0",cls:"pink",status:"beta",st:"Windows build",desc:"A full game launcher (Library, Store, Awards, Friends) plus McOS Turbo: 4 cars, 3 tracks, 5 AI rivals, drift-charges-boost, minimap, controller and touch support."},
 {name:"Neon Bay",cat:"Games",ver:"Upgraded",cls:"pink",status:"live",st:"Playable",desc:"Open-city game with 60 voiced residents, subtitles, tokens, paint, radio, nitro, map, photo mode, weather, achievements and missions. Cursing setting: Off / When Mad / Always."},
@@ -433,6 +433,8 @@ var VERSIONS=[
 {p:"McOS on Linux",v:"1.15.0",d:"Dec 2026",t:"Native vector UI redo of everything, Dynamic Island included — no pixel drawing, no web shell. Crisp at any size."},
 {p:"McOS on Linux",v:"1.12.0",d:"Dec 2026",t:"Legacy branding removed; About shows McOS on Linux, 64-bit, real Linux kernel. Our OS."},
 {p:"McOS on Linux",v:"1.7 – 1.11",d:"The early Linux line",t:"The run that turned McOS-on-Linux into “the regular one”: desktop, Store, updates, activation and hardware testing on Surface, Optiplex and friends."},
+{p:"Arro Browser",v:"4.1.4",d:"Dec 2026 · stable",pink:1,t:"Accent Restart: change accent, toast, Arro restarts itself — tabs/profile restored, picker skipped, pinned Wave Falcon taskbar icon finally updates. Toggle default ON. Jack tested: works!"},
+{p:"Arro Browser",v:"4.1.2 – 4.1.3",d:"Dec 2026 · stable",t:"Taskbar falcon attempts: icon-cache refresh, overlay badge, unique .ico per change. Main icon still would not update live — led to 4.1.4 auto-relaunch."},
 {p:"Arro Browser",v:"4.1.1",d:"Dec 2026 · stable",pink:1,t:"Hotfix: Wave Falcon taskbar/shortcut recoloring that actually sticks, including pinned icons. Verified live, byte-exact."},
 {p:"Arro Browser",v:"4.1.0",d:"Dec 2026 · stable",t:"Mega pack 2: password manager + autofill, bookmark folders, reading list, tab hover previews, force dark, mouse gestures, PDF tools, profiles with the “Who's using Arro?” picker, Wave Falcon logo."},
 {p:"Arro Browser",v:"4.0.0",d:"Dec 2026 · stable",t:"The first mega pack on top of 3.3: workspaces, vertical tabs, tab sleeping, reader, screenshot/translate, Arro Shield, media hub + PiP, snapshots, McOS sync."},
@@ -440,6 +442,7 @@ var VERSIONS=[
 {p:"McIsland",v:"1.0.1",d:"Dec 2026",pink:1,t:"Clipping fix: no more half-cut-off island. Music, timer, battery, weather, clipboard — smooth expand."},
 {p:"McIsland",v:"1.0.0",d:"Dec 2026",t:"Surprise launch: Dynamic Island for Windows, born from a “what should we build?” evening."},
 {p:"McBoot",v:"1.0.0",d:"Dec 2026",t:"All-auto boot logo + spinner changer: unified badge→McOS→gradient-bar animation at 60fps, presets (Ribbon, Santa, Mc|Tech|Labs, Doo-Doo, custom), BCD backup gate, typed APPLY, Restore page. Microsoft's loader never overwritten."},
+{p:"McOS Live",v:"1.1.1 Christmas",d:"Dec 2026",pink:1,t:"Christmas Eve Eve card becomes a live wallpaper: Santa-hat ribbon, Wave Falcon, Doo-Doo and Kevin, subtle falling snow + twinkles, seamless loop. Now 30 bundled wallpapers."},
 {p:"McOS Live",v:"1.1.0 Seasons",d:"Dec 2026",pink:1,t:"All seasons, all 29 wallpapers live with designs unchanged, auto-season opt-in default OFF."},
 {p:"McOS Live",v:"1.0.0",d:"Dec 2026",t:"Custom live-wallpaper app after the paywall said no: winter pack bundled, new wallpapers from getmcos, tray auto-start, wallpaper resumes. “Looks beutifle.”"},
 {p:"McOS Home",v:"1.3.0",d:"Dec 2026",pink:1,t:"Account-synced Notes, Photos gallery, ISO Library with SHA-256 verify, dashboard widgets, six accent presets, backup reminders. USB Doctor repairs corrupted drives with typed-confirm safety."},
@@ -520,7 +523,7 @@ function route(){
 window.addEventListener("hashchange",route);
 function el(id){return document.getElementById(id)}
 el("stProj").textContent=PROJECTS.length;el("stVer").textContent=VERSIONS.length;
-var mqItems=["McOS 2026.12.20.2","ARRO 4.1.1 · WAVE FALCON","McISLAND 1.0.1","McBOOT 1.0","McOS HOME 1.3","McOS LIVE SEASONS","NEON BAY","DOO-DOO & SPYROLL","BUILD · PLAY · PEACE ☮"];
+var mqItems=["McOS 2026.12.20.2","ARRO 4.1.4 · WAVE FALCON","McISLAND 1.0.1","McBOOT 1.0","McOS HOME 1.3","McOS LIVE 1.1.1 · CHRISTMAS","NEON BAY","DOO-DOO & SPYROLL","BUILD · PLAY · PEACE ☮"];
 el("mq").innerHTML=(mqItems.concat(mqItems)).map(function(s){return "<span>"+s+" ✦</span>"}).join("");
 document.querySelectorAll(".wave").forEach(function(w){var h="";for(var i=0;i<22;i++){h+='<i style="height:'+(8+Math.round(Math.abs(Math.sin(i*1.3))*22))+'px;animation-delay:'+(i*0.07)+'s"></i>'}w.innerHTML=h});
 /* projects */
@@ -568,6 +571,9 @@ el("ctCopy").onclick=function(){var t=el("ctMsg").value||"Hey Mc|Tech|Labs…";
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08}):null;
 document.querySelectorAll(".reveal").forEach(function(s){if(io)io.observe(s)});setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(s){s.classList.add("in")})},1600);
 var NEWS=[
+{d:"2026-12-23",t:"McOS Live 1.1.1 — Christmas Eve Eve",p:"The Christmas card is now a live wallpaper: Santa-hat ribbon, Wave Falcon rainbow loop, Doo-Doo in his raincoat, Kevin in earmuffs, falling snow. 30 bundled wallpapers. Not published yet.",slug:"mcos-live"},
+{d:"2026-12-23",t:"Mc|Tech|Labs site is live",p:"This site now lives at mctechlabs-01.github.io — free forever, no credits, short link. Discord community coming soon.",slug:""},
+{d:"2026-12-22",t:"Arro 4.1.4 — Accent Restart",p:"Published stable and Jack-tested: works! Change accent and Arro restarts itself, tabs restored, so the pinned Wave Falcon taskbar icon finally recolors. We beat Windows.",slug:"arro-browser"},
 {d:"2026-12-22",t:"New Mc|Tech|Labs site launches",p:"Rebuilt from the original Google Sites: all 26 projects, a Version Library with a submenu per project, and a separate page for every project. Same yellow/black/pink, better everything.",slug:""},
 {d:"2026-12-22",t:"Arro 4.1.1 — Taskbar Falcon Fix",p:"Published to stable. The Wave Falcon logo now recolors in the Windows taskbar and shortcuts too, pinned icons included. 4.1.0 and 4.0.0 stay as rollback.",slug:"arro-browser"},
 {d:"2026-12-22",t:"McIsland 1.0.1",p:"Dynamic Island for Windows — music, timer, battery, weather, clipboard — with the clipping fix so nothing is half cut off. Not published externally yet.",slug:"mcisland"},
