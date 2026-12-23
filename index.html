@@ -260,6 +260,51 @@ body:not([data-route]) [data-page="home"]{display:block!important}
 body[data-route="home"] [data-page="home"],body[data-route="news"] [data-page="news"],body[data-route="projects"] [data-page="projects"],body[data-route="library"] [data-page="library"],body[data-route="podcasts"] [data-page="podcasts"],body[data-route="survey"] [data-page="survey"],body[data-route="contact"] [data-page="contact"]{display:block!important}
 body[data-route="home"] .marquee[data-page="home"]{display:block!important}
 .rail a.ic.on{background:var(--yel);color:#111}
+
+/* version-history popup: button -> scrollable modal, versions 2 in a row */
+.vh-btn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--yel);background:linear-gradient(90deg,var(--yel),#ffd60a);color:#000;font-weight:800;font-size:14.5px;padding:13px 22px;border-radius:99px;transition:.3s var(--ease)}
+.vh-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,214,10,.28)}
+.vh-btn .n{font-family:"JetBrains Mono",monospace;font-size:12px;background:#000;color:var(--yel);padding:3px 9px;border-radius:99px}
+.vh-btn.small{padding:9px 16px;font-size:13px;margin-top:12px}
+.vh-latest{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.vh-latest .vv{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--yel);font-size:14px}
+.vh-latest .vd{color:var(--dim);font-size:12.5px;font-weight:600}
+.vmodal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:22px}
+.vmodal.open{display:flex}
+.vmodal .vback{position:absolute;inset:0;background:rgba(4,4,8,.78);backdrop-filter:blur(6px)}
+.vdialog{position:relative;width:min(920px,100%);max-height:min(86vh,880px);display:flex;flex-direction:column;border:1px solid #343444;border-radius:28px;background:#101017;box-shadow:0 34px 90px rgba(0,0,0,.65);overflow:hidden;animation:pop .35s var(--ease) both}
+.vdialog::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--yel),var(--pink),var(--cyan));z-index:2}
+.vhead{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:26px 28px 18px;border-bottom:1px solid var(--line)}
+.vhead h2{font-size:clamp(24px,4vw,36px);line-height:1.08;margin-top:6px}
+.vhead p{color:var(--mut);font-size:14px;margin-top:6px}
+.vclose{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:20px;font-weight:800;transition:.3s var(--ease)}
+.vclose:hover{background:var(--pink);color:#fff;transform:rotate(90deg)}
+.vbody{overflow-y:auto;overscroll-behavior:contain;padding:22px 28px 28px;scrollbar-width:thin;scrollbar-color:var(--yel) #17171f}
+.vbody::-webkit-scrollbar{width:10px}.vbody::-webkit-scrollbar-thumb{background:#3a3a4d;border-radius:99px}.vbody::-webkit-scrollbar-track{background:#12121a}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+@media(max-width:640px){.vgrid{grid-template-columns:1fr}.vmodal{padding:12px}.vhead,.vbody{padding-left:18px;padding-right:18px}}
+.vcard{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:19px;display:flex;flex-direction:column;transition:.35s var(--ease);animation:pop .45s var(--ease) both}
+.vcard:hover{border-color:#41415a;transform:translateY(-3px)}
+.vcard .vh{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vcard h3{font-family:Sora;font-size:16.5px}
+.vcard .vv{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--yel);font-size:13px;background:#2a2400;padding:4px 10px;border-radius:8px}
+.vcard.pink .vv{color:var(--pink2);background:#2b0a1c}
+.vcard .vd{color:var(--dim);font-size:12.5px;font-weight:600;margin-left:auto}
+.vcard p{color:var(--mut);font-size:14px;margin-top:9px;flex:1}
+body.modal-open{overflow:hidden}
+/* library: version cards 2 in a row too */
+#timeline.timeline{padding-left:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+#timeline.timeline::before{display:none}
+#timeline .vrow{margin-bottom:0;display:flex;flex-direction:column}
+#timeline .vrow::before{display:none}
+#timeline .vrow:hover{transform:translateY(-3px)}
+#timeline .vrow p{flex:1}
+#timeline .empty{grid-column:1/-1}
+@media(max-width:760px){#timeline.timeline{grid-template-columns:1fr}}
+.submenu .subrow{display:flex;align-items:center;gap:4px}
+.submenu .subrow button{flex:1;min-width:0}
+.submenu .subrow a{flex:0 0 auto;padding:10px 8px}
+@media(max-width:860px){.submenu .subrow{border:1px solid var(--line);border-radius:99px;padding-right:6px}.submenu .subrow button{border:0}.submenu .subrow a{border:0;padding:9px 6px}}
 </style>
 </head>
 <body data-route="home">
@@ -339,7 +384,7 @@ body[data-route="home"] .marquee[data-page="home"]{display:block!important}
 
 <section id="library" class="reveal" data-page="library">
  <span class="kick">Version Library</span><h2>Every version,<br>one submenu away.</h2>
- <p class="sub">Pick a project from the submenu — or search across everything. Newest first, with what actually changed and where it really stands.</p>
+ <p class="sub">Pick a project from the submenu to pop open its version history — or search across everything. Versions sit two in a row, newest first, with what actually changed.</p>
  <div class="lib">
   <aside class="submenu" id="submenu" aria-label="Version Library projects"><h4>Projects ▾</h4></aside>
   <div>
@@ -405,6 +450,17 @@ body[data-route="home"] .marquee[data-page="home"]{display:block!important}
  <div><p><a href="#/news">News</a> · <a href="#/projects">Projects</a> · <a href="#/library">Version Library</a> · <a href="#/podcasts">Podcasts</a></p>
  <p style="margin-top:8px"><a href="https://getmcos.lovable.app" target="_blank" rel="noopener">getmcos</a> · <a href="https://www.youtube.com/@GetMcOS" target="_blank" rel="noopener">YouTube @GetMcOS</a> · <a href="mailto:Cookingwithcurry@gmail.com">Cookingwithcurry@gmail.com</a></p></div>
 </div></footer>
+
+<div class="vmodal" id="vModal" role="dialog" aria-modal="true" aria-labelledby="vModalTitle" hidden>
+ <div class="vback" data-vclose></div>
+ <div class="vdialog">
+  <div class="vhead">
+   <div><span class="kick">Version history</span><h2 id="vModalTitle">Versions</h2><p id="vModalSub"></p></div>
+   <button type="button" class="vclose" data-vclose aria-label="Close version history">×</button>
+  </div>
+  <div class="vbody" id="vModalBody" tabindex="0"></div>
+ </div>
+</div>
 
 <script>
 var PROJECTS=[
@@ -510,9 +566,11 @@ function renderProjectPage(p){
   '<a class="back" href="#/projects">← All projects</a> &nbsp; <a class="back" href="#/library">Version Library</a>'
   +'<div class="pp-hero"><span class="tag">'+esc(p.cat.toUpperCase())+' · '+esc(p.ver)+'</span><h1>'+esc(p.name)+'</h1><p class="lede">'+esc(p.desc)+'</p>'
   +'<div class="shot" role="img" aria-label="'+esc(p.name)+' preview panel"><div class="shotbar"><i></i><i></i><i></i></div><div class="shotbody"><b>'+esc(p.name)+'</b><span>Preview panel · '+esc(p.cat)+' · '+esc(p.ver)+' · '+esc(p.st)+'</span><br><span class="shotpill">'+esc(p.ver)+'</span></div></div>'
-  +'<div class="btns">'+(p.link?dl:'')+'<a class="btn" href="#/library">All versions</a><a class="btn pink" href="#/survey">Tell us what\'s next</a></div></div>'
+  +'<div class="btns">'+(p.link?dl:'')+'<button type="button" class="vh-btn" data-vhist="'+esc(p.name)+'">🗂 Version history <span class="n">'+vers.length+'</span></button><a class="btn pink" href="#/survey">Tell us what\'s next</a></div></div>'
   +'<div class="pp-grid"><div class="pp-panel"><span class="kick">Version history</span><h2>'+esc(p.name)+' versions</h2>'
-  +(vers.length?'<div class="timeline">'+vers.map(function(v){return '<article class="vrow'+(v.pink?" pink":"")+'"><div class="vh"><h3>'+esc(v.p)+'</h3><span class="vv">'+esc(v.v)+'</span><span class="vd">'+esc(v.d)+'</span></div><p>'+esc(v.t)+'</p></article>'}).join("")+'</div>'
+  +(vers.length?'<div class="vh-latest"><span>Latest</span><span class="vv">'+esc(vers[0].v)+'</span><span class="vd">'+esc(vers[0].d)+'</span></div><p>'+esc(vers[0].t)+'</p>'
+               +'<p style="margin-top:18px"><button type="button" class="vh-btn" data-vhist="'+esc(p.name)+'">🗂 Open version history <span class="n">'+vers.length+' versions</span></button></p>'
+               +'<p class="note">Opens a scrollable popup — every version, two in a row.</p>'
                :'<p>No versions recorded yet.</p>')
   +'</div><aside class="pp-panel"><span class="kick">Download / status</span><h2>Where it stands</h2><div class="pp-facts" style="margin-top:16px">'
   +'<div class="pp-fact"><span>Latest</span><b>'+esc(p.ver)+'</b></div>'
@@ -523,9 +581,41 @@ function renderProjectPage(p){
   +'<section style="padding-top:44px"><span class="kick">Keep exploring</span><h2 style="font-size:32px">More from the lab</h2><div class="related">'
   +rel.map(function(r){return '<a class="rel" href="#/project/'+slugify(r.name)+'"><b>'+esc(r.name)+' →</b><span>'+esc(r.cat)+' · '+esc(r.ver)+' · '+esc(r.st)+'</span></a>'}).join("")
   +'</div><div class="pp-nav"><a class="back" href="#/project/'+slugify(prev.name)+'">← '+esc(prev.name)+'</a><a class="back" href="#/projects">All 26 projects</a><a class="back" href="#/project/'+slugify(next.name)+'">'+esc(next.name)+' →</a></div></section>';
+ bindVHist(el("projectPage"));
  document.title=p.name+" — Mc|Tech|Labs";
 }
+
+/* version-history popup */
+var lastFocus=null;
+function vcard(v,i){return '<article class="vcard'+(v.pink?" pink":"")+'" style="animation-delay:'+Math.min(i*0.04,0.4)+'s"><div class="vh"><h3>'+esc(v.p)+'</h3><span class="vv">'+esc(v.v)+'</span><span class="vd">'+esc(v.d)+'</span></div><p>'+esc(v.t)+'</p></article>'}
+function openVHist(name){
+ var vers=VERSIONS.filter(function(v){return v.p===name});
+ el("vModalTitle").textContent=name+" versions";
+ el("vModalSub").textContent=vers.length?(vers.length+" version"+(vers.length===1?"":"s")+" · newest first · scroll for more"):"No versions recorded yet.";
+ el("vModalBody").innerHTML=vers.length?'<div class="vgrid">'+vers.map(vcard).join("")+'</div>':'<div class="empty">No versions recorded yet for '+esc(name)+'.</div>';
+ el("vModalBody").scrollTop=0;
+ lastFocus=document.activeElement;
+ var m=el("vModal");m.hidden=false;
+ requestAnimationFrame(function(){m.classList.add("open")});
+ document.body.classList.add("modal-open");
+ var c=m.querySelector(".vclose");if(c)c.focus();
+}
+function closeVHist(){
+ var m=el("vModal");if(m.hidden)return;
+ m.classList.remove("open");m.hidden=true;
+ document.body.classList.remove("modal-open");
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function bindVHist(root){
+ (root||document).querySelectorAll("[data-vhist]").forEach(function(b){
+  if(b.dataset.vbound)return;b.dataset.vbound="1";
+  b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();openVHist(b.dataset.vhist)});
+ });
+}
+document.querySelectorAll("[data-vclose]").forEach(function(x){x.addEventListener("click",closeVHist)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeVHist()});
 function route(){
+ closeVHist();
  var h=location.hash||"#/";
  var m=h.match(/^#\/project\/([a-z0-9-]+)$/);
  if(m){var p=projectBySlug(m[1]);if(p){document.body.classList.add("on-project");document.body.dataset.route="project";renderProjectPage(p);window.scrollTo(0,0);return}}
@@ -559,13 +649,13 @@ var libProjects=["All projects"];VERSIONS.forEach(function(v){if(libProjects.ind
 var curLib="All projects";
 function renderSub(){var h="<h4>Version Library ▾</h4>"+libProjects.map(function(p){var n=p==="All projects"?VERSIONS.length:VERSIONS.filter(function(v){return v.p===p}).length;
  if(p==="All projects")return '<button type="button" class="'+(p===curLib?"on":"")+'" data-p="'+p+'"><span>'+p+'</span><span class="n">'+n+'</span></button>';
- return '<a href="#/project/'+slugify(p)+'"><span>'+p+'</span><span class="n">'+n+' →</span></a>'}).join("");
+ return '<div class="subrow"><button type="button" data-vhist="'+p+'" title="Open '+p+' version history"><span>'+p+'</span><span class="n">'+n+' 🗂</span></button><a href="#/project/'+slugify(p)+'" title="Open '+p+' page" aria-label="Open '+p+' page">→</a></div>'}).join("");
  el("submenu").innerHTML=h;
- el("submenu").querySelectorAll("button").forEach(function(b){b.onclick=function(){curLib=b.dataset.p;renderSub();renderTimeline()}})}
+ el("submenu").querySelectorAll("button[data-p]").forEach(function(b){b.onclick=function(){curLib=b.dataset.p;renderSub();renderTimeline()}});bindVHist(el("submenu"))}
 function renderTimeline(){var q=el("vSearch").value.trim().toLowerCase();
  var list=VERSIONS.filter(function(v){return (curLib==="All projects"||v.p===curLib)&&(!q||(v.p+" "+v.v+" "+v.t).toLowerCase().indexOf(q)>-1)});
- el("timeline").innerHTML=list.length?list.map(function(v,i){return '<article class="vrow'+(v.pink?" pink":"")+'" style="animation-delay:'+Math.min(i*0.035,0.5)+'s"><div class="vh"><h3><a href="#/project/'+slugify(v.p)+'" style="text-decoration:none">'+v.p+' →</a></h3><span class="vv">'+v.v+'</span><span class="vd">'+v.d+'</span></div><p>'+v.t+'</p></article>'}).join("")
- :'<div class="empty">No versions match “'+q+'” in '+curLib+'. Try a shorter search.</div>'}
+ el("timeline").innerHTML=list.length?list.map(function(v,i){return '<article class="vrow'+(v.pink?" pink":"")+'" style="animation-delay:'+Math.min(i*0.035,0.5)+'s"><div class="vh"><h3><a href="#/project/'+slugify(v.p)+'" style="text-decoration:none">'+v.p+' →</a></h3><span class="vv">'+v.v+'</span><span class="vd">'+v.d+'</span></div><p>'+v.t+'</p><div><button type="button" class="vh-btn small" data-vhist="'+v.p+'">🗂 Version history</button></div></article>'}).join("")
+ :'<div class="empty">No versions match “'+q+'” in '+curLib+'. Try a shorter search.</div>';bindVHist(el("timeline"))}
 el("vSearch").addEventListener("input",renderTimeline);
 renderSub();renderTimeline();
 function bindJumps(){document.querySelectorAll("[data-jump]").forEach(function(a){a.onclick=function(){var p=a.dataset.jump;
