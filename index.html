@@ -325,7 +325,14 @@ html[data-theme="light"] .rail a.ic .ricon{filter:none}
 html[data-theme="light"] .hero h1{color:var(--ink)}
 html[data-theme="light"] .hero .lede{color:var(--mut)}
 html[data-theme="light"] .hero .pill{background:#fff;color:var(--mut);border-color:var(--line)}
-html[data-theme="light"] .glow i{opacity:.16}
+html[data-theme="light"]{background:#fff8dc!important}
+html[data-theme="light"] .glow i{opacity:.45}
+html[data-theme="light"] .glow i:nth-child(1){background:#ffe45c}
+html[data-theme="light"] .glow i:nth-child(2){background:#ffc2da}
+html[data-theme="light"] header{background:rgba(255,251,230,.92);box-shadow:0 10px 30px rgba(120,90,0,.07)}
+/* header: links back on wide screens, Get McOS CTA always (rail stays) */
+@media(min-width:900px){header nav.links{display:flex}}
+@media(max-width:899px){header nav.links{display:flex}header nav.links a{display:none}header nav.links a.cta{display:inline-flex}}
 html[data-theme="light"] .tag{background:#17150c}
 html[data-theme="light"] .ver.grey{background:#eee6c8}
 html[data-theme="light"] .vdialog{background:#fffdf4;border-color:var(--line)}
