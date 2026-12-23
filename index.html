@@ -256,12 +256,13 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
 
 /* routed separate pages */
 [data-page]{display:none!important}
+body:not([data-route]) [data-page="home"]{display:block!important}
 body[data-route="home"] [data-page="home"],body[data-route="news"] [data-page="news"],body[data-route="projects"] [data-page="projects"],body[data-route="library"] [data-page="library"],body[data-route="podcasts"] [data-page="podcasts"],body[data-route="survey"] [data-page="survey"],body[data-route="contact"] [data-page="contact"]{display:block!important}
 body[data-route="home"] .marquee[data-page="home"]{display:block!important}
 .rail a.ic.on{background:var(--yel);color:#111}
 </style>
 </head>
-<body>
+<body data-route="home">
 <div class="glow" aria-hidden="true"><i></i><i></i></div>
 
 <aside class="rail" aria-label="Sidebar">
@@ -537,7 +538,7 @@ function route(){
  document.querySelectorAll(".reveal").forEach(function(x){x.classList.add("in")});
  window.scrollTo(0,0);
 }
-window.addEventListenerwindow.addEventListener("hashchange",route);
+window.addEventListener("hashchange",route);
 function el(id){return document.getElementById(id)}
 el("stProj").textContent=PROJECTS.length;el("stVer").textContent=VERSIONS.length;
 var mqItems=["McOS 2026.12.20.2","ARRO 4.1.4 · WAVE FALCON","McISLAND 1.0.1","McBOOT 1.0","McOS HOME 1.3","McOS LIVE 1.1.1 · CHRISTMAS","NEON BAY","DOO-DOO & SPYROLL","BUILD · PLAY · PEACE ☮"];
