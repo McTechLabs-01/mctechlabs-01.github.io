@@ -253,42 +253,48 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
  .pill{max-width:100%}
  .btns .btn{padding:13px 18px}
 }
+
+/* routed separate pages */
+[data-page]{display:none!important}
+body[data-route="home"] [data-page="home"],body[data-route="news"] [data-page="news"],body[data-route="projects"] [data-page="projects"],body[data-route="library"] [data-page="library"],body[data-route="podcasts"] [data-page="podcasts"],body[data-route="survey"] [data-page="survey"],body[data-route="contact"] [data-page="contact"]{display:block!important}
+body[data-route="home"] .marquee[data-page="home"]{display:block!important}
+.rail a.ic.on{background:var(--yel);color:#111}
 </style>
 </head>
 <body>
 <div class="glow" aria-hidden="true"><i></i><i></i></div>
 
 <aside class="rail" aria-label="Sidebar">
- <a class="rmark" href="#top" aria-label="Mc|Tech|Labs home" title="Home">M</a>
+ <a class="rmark" href="#/" aria-label="Mc|Tech|Labs home" title="Home">M</a>
  <nav class="mid" aria-label="Main">
-  <a class="ic" href="#top" aria-label="Home" title="Home">⌂</a>
-  <a class="ic" href="#news" aria-label="News" title="News">📰</a>
-  <a class="ic" href="#projects" aria-label="Projects" title="Projects">▦</a>
-  <a class="ic" href="#library" aria-label="Version Library" title="Version Library">🗂</a>
-  <a class="ic" href="#podcasts" aria-label="Podcasts" title="Podcasts">🎙</a>
+  <a class="ic" href="#/" aria-label="Home" title="Home">⌂</a>
+  <a class="ic" href="#/news" aria-label="News" title="News">📰</a>
+  <a class="ic" href="#/projects" aria-label="Projects" title="Projects">▦</a>
+  <a class="ic" href="#/library" aria-label="Version Library" title="Version Library">🗂</a>
+  <a class="ic" href="#/podcasts" aria-label="Podcasts" title="Podcasts">🎙</a>
  </nav>
  <div class="bot">
-  <a class="ic" href="#survey" aria-label="Survey / Settings" title="Survey">⚙</a>
-  <a class="ic" href="#contact" aria-label="Contact" title="Contact">✉</a>
+  <a class="ic" href="#/survey" aria-label="Survey / Settings" title="Survey">⚙</a>
+  <a class="ic" href="#/contact" aria-label="Contact" title="Contact">✉</a>
  </div>
 </aside>
 <header><div class="wrap nav">
- <a class="logo" href="#top"><span class="mark">M</span><span>Mc<b>|</b>Tech<b>|</b><em>Labs</em></span></a>
+ <a class="logo" href="#/"><span class="mark">M</span><span>Mc<b>|</b>Tech<b>|</b><em>Labs</em></span></a>
  <nav class="links" aria-label="Main">
-  <a href="#news">News</a><a href="#projects">Projects</a><a href="#library">Version Library</a><a href="#podcasts">Podcasts</a>
-  <a href="#survey">Survey</a><a href="#contact">Contact</a>
+  <a href="#/news">News</a><a href="#/projects">Projects</a><a href="#/library">Version Library</a><a href="#/podcasts">Podcasts</a>
+  <a href="#/survey">Survey</a><a href="#/contact">Contact</a>
   <a class="cta" href="https://getmcos.lovable.app" target="_blank" rel="noopener">Get McOS ↗</a>
  </nav>
 </div></header>
 
 <main id="top"><div id="homePage">
-<div class="wrap hero">
+<div class="wrap hero" data-page="home">
  <span class="pill"><span class="dot"></span> The new home of everything Mc|Tech|Labs — rebuilt from the original</span>
  <h1>Build. Play.<br><span class="y">Peace.</span> <span class="outline">Repeat.</span></h1>
  <p class="lede">An operating system for <b>old people and old PCs kids have and hate</b> — plus browsers, games, podcasts, boot magic and a Dynamic Island for Windows. Every project. Every version. <b>One library.</b></p>
  <div class="btns">
-  <a class="btn primary" href="#library">Browse the Version Library ↓</a>
-  <a class="btn pink" href="#projects">See all projects</a>
+  <a class="btn primary" href="#/library">Browse the Version Library →</a>
+  <a class="btn pink" href="#/projects">See all projects</a>
   <a class="btn" href="https://www.youtube.com/@GetMcOS" target="_blank" rel="noopener">▶ McOS on YouTube</a>
  </div>
  <div class="stats">
@@ -299,10 +305,10 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
  </div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+<div class="marquee" data-page="home" aria-hidden="true"><div id="mq"></div></div>
 
 <div class="wrap">
-<section id="featured" class="reveal">
+<section id="featured" class="reveal" data-page="home">
  <span class="kick">Right now</span><h2>The headline acts</h2>
  <div class="feat">
   <article class="fcard"><span class="tag">FLAGSHIP · 2026.12.20.2</span><h3>McOS on Linux</h3>
@@ -317,20 +323,20 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
  </div>
 </section>
 
-<section id="news" class="reveal">
+<section id="news" class="reveal" data-page="news">
  <span class="kick">News / blog</span><h2>Fresh from the lab.</h2>
  <p class="sub">Recent releases, newest first. Every post links to its project page.</p>
  <div class="news" id="newsGrid"></div>
 </section>
 
-<section id="projects" class="reveal">
+<section id="projects" class="reveal" data-page="projects">
  <span class="kick">Try Products — the full catalogue</span><h2>All of our projects.<br>Yes, <span style="color:var(--pink)">all</span> of them.</h2>
  <p class="sub">From the original site's McOS 2.1 and Nova Browser to today's Arro 4.1.4 and McBoot. Filter by family — statuses are honest, including the legacy and the not-yet-finished.</p>
  <div class="filters" id="catFilters" role="group" aria-label="Filter projects by category"></div>
  <div class="grid" id="projGrid"></div>
 </section>
 
-<section id="library" class="reveal">
+<section id="library" class="reveal" data-page="library">
  <span class="kick">Version Library</span><h2>Every version,<br>one submenu away.</h2>
  <p class="sub">Pick a project from the submenu — or search across everything. Newest first, with what actually changed and where it really stands.</p>
  <div class="lib">
@@ -342,23 +348,23 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
  </div>
 </section>
 
-<section id="original" class="reveal">
+<section id="original" class="reveal" data-page="projects">
  <span class="kick">From sites.google.com/view/mctechofficial</span><h2>The original 9 pages,<br>reborn properly.</h2>
  <p class="sub">Same yellow, black and pink. Same mission of peace. But the broken bits are fixed: the MOCC page that 404'd and the blank Nova page now live here for real.</p>
  <div class="map9" id="map9"></div>
 </section>
 
-<section id="podcasts" class="reveal">
+<section id="podcasts" class="reveal" data-page="podcasts">
  <span class="kick">Doo-Doo podcasts &amp; friends</span><h2>Press play.</h2>
  <div class="pods">
-  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>Doo-Doo Podcast</h3><p>8 episodes of Doo-Doo — the pug who later starred in his own platformer, Raincoat Rescue, alongside Spyroll.</p></article>
-  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>Nova Cast</h3><p>The Nova Browser companion cast — browser talk from the era when Nova was the flagship.</p></article>
-  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>McTechLabs Podcast</h3><p>The lab notebook in audio form: what we're building, breaking, and rebuilding next.</p></article>
+  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>Doo-Doo Podcast</h3><p>8 episodes of Doo-Doo — the pug who later starred in his own platformer, Raincoat Rescue, alongside Spyroll.</p><p style="margin-top:14px"><a class="go" href="#/project/doo-doo-podcast">Open page →</a></p></article>
+  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>Nova Cast</h3><p>The Nova Browser companion cast — browser talk from the era when Nova was the flagship.</p><p style="margin-top:14px"><a class="go" href="#/project/nova-cast">Open page →</a></p></article>
+  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>McTechLabs Podcast</h3><p>The lab notebook in audio form: what we're building, breaking, and rebuilding next.</p><p style="margin-top:14px"><a class="go" href="#/project/mctechlabs-podcast">Open page →</a></p></article>
  </div>
  <p class="sub" style="margin-top:20px">Video lives on YouTube: <a href="https://www.youtube.com/@GetMcOS" target="_blank" rel="noopener" style="color:var(--yel);font-weight:700">@GetMcOS ↗</a> (the McOS channel) — the original site pointed to @McTechOfficial, and Discord community — coming soon.</p>
 </section>
 
-<section id="survey" class="reveal">
+<section id="survey" class="reveal" data-page="survey">
  <span class="kick">Survey</span><h2>Tell us what to build next.</h2>
  <div class="two">
   <div class="panel"><h3>60-second survey</h3><p>Pick your answers, then send them by email — no fake submit button, your mail app does the real sending.</p>
@@ -372,7 +378,11 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
    <div class="btns"><a class="btn primary" id="svSend" href="#">Send survey by email ↗</a></div>
    <p class="note">Opens your mail app addressed to the lab. Nothing is sent until you press send there.</p>
   </div>
-  <div class="panel" id="contact"><h3>Contact the lab</h3>
+ </div>
+</section>
+<section id="contact" class="reveal" data-page="contact">
+ <span class="kick">Contact</span><h2>Talk to the lab.</h2>
+ <div class="two"><div class="panel"><h3>Contact the lab</h3>
    <p>As listed on the original site:</p>
    <p style="margin-top:14px;font-size:18px"><a href="mailto:Cookingwithcurry@gmail.com" style="color:var(--yel);font-weight:800;text-decoration:none">Cookingwithcurry@gmail.com</a></p>
    <label for="ctTopic">Topic</label>
@@ -391,7 +401,7 @@ header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-si
 <footer><div class="wrap foot">
  <div><div class="logo" style="margin-bottom:8px"><span class="mark">M</span><span>Mc<b>|</b>Tech<b>|</b><em>Labs</em></span></div>
  <p>Our OS, our lab, our peace mission. ☮<br>Rebuilt from the original mctechofficial site.</p></div>
- <div><p><a href="#news">News</a> · <a href="#projects">Projects</a> · <a href="#library">Version Library</a> · <a href="#podcasts">Podcasts</a></p>
+ <div><p><a href="#/news">News</a> · <a href="#/projects">Projects</a> · <a href="#/library">Version Library</a> · <a href="#/podcasts">Podcasts</a></p>
  <p style="margin-top:8px"><a href="https://getmcos.lovable.app" target="_blank" rel="noopener">getmcos</a> · <a href="https://www.youtube.com/@GetMcOS" target="_blank" rel="noopener">YouTube @GetMcOS</a> · <a href="mailto:Cookingwithcurry@gmail.com">Cookingwithcurry@gmail.com</a></p></div>
 </div></footer>
 
@@ -496,10 +506,10 @@ function renderProjectPage(p){
  var dl=p.link?'<a class="btn primary" href="'+p.link+'" target="_blank" rel="noopener">'+esc(p.linkT||"Open ↗")+'</a>'
    :'<p><span class="status '+p.status+'">'+esc(p.st)+'</span></p><p>Not published yet — no public download link for this one yet (ask Jack) — the status above is the honest one. Check the Version Library entries below for where it stands.</p>';
  el("projectPage").innerHTML=
-  '<a class="back" href="#projects">← All projects</a> &nbsp; <a class="back" href="#library">Version Library</a>'
+  '<a class="back" href="#/projects">← All projects</a> &nbsp; <a class="back" href="#/library">Version Library</a>'
   +'<div class="pp-hero"><span class="tag">'+esc(p.cat.toUpperCase())+' · '+esc(p.ver)+'</span><h1>'+esc(p.name)+'</h1><p class="lede">'+esc(p.desc)+'</p>'
   +'<div class="shot" role="img" aria-label="'+esc(p.name)+' preview panel"><div class="shotbar"><i></i><i></i><i></i></div><div class="shotbody"><b>'+esc(p.name)+'</b><span>Preview panel · '+esc(p.cat)+' · '+esc(p.ver)+' · '+esc(p.st)+'</span><br><span class="shotpill">'+esc(p.ver)+'</span></div></div>'
-  +'<div class="btns">'+(p.link?dl:'')+'<a class="btn" href="#library">All versions</a><a class="btn pink" href="#survey">Tell us what\'s next</a></div></div>'
+  +'<div class="btns">'+(p.link?dl:'')+'<a class="btn" href="#/library">All versions</a><a class="btn pink" href="#/survey">Tell us what\'s next</a></div></div>'
   +'<div class="pp-grid"><div class="pp-panel"><span class="kick">Version history</span><h2>'+esc(p.name)+' versions</h2>'
   +(vers.length?'<div class="timeline">'+vers.map(function(v){return '<article class="vrow'+(v.pink?" pink":"")+'"><div class="vh"><h3>'+esc(v.p)+'</h3><span class="vv">'+esc(v.v)+'</span><span class="vd">'+esc(v.d)+'</span></div><p>'+esc(v.t)+'</p></article>'}).join("")+'</div>'
                :'<p>No versions recorded yet.</p>')
@@ -511,16 +521,23 @@ function renderProjectPage(p){
   +'<div style="margin-top:18px">'+(p.link?dl:dl)+'</div></aside></div>'
   +'<section style="padding-top:44px"><span class="kick">Keep exploring</span><h2 style="font-size:32px">More from the lab</h2><div class="related">'
   +rel.map(function(r){return '<a class="rel" href="#/project/'+slugify(r.name)+'"><b>'+esc(r.name)+' →</b><span>'+esc(r.cat)+' · '+esc(r.ver)+' · '+esc(r.st)+'</span></a>'}).join("")
-  +'</div><div class="pp-nav"><a class="back" href="#/project/'+slugify(prev.name)+'">← '+esc(prev.name)+'</a><a class="back" href="#projects">All 26 projects</a><a class="back" href="#/project/'+slugify(next.name)+'">'+esc(next.name)+' →</a></div></section>';
+  +'</div><div class="pp-nav"><a class="back" href="#/project/'+slugify(prev.name)+'">← '+esc(prev.name)+'</a><a class="back" href="#/projects">All 26 projects</a><a class="back" href="#/project/'+slugify(next.name)+'">'+esc(next.name)+' →</a></div></section>';
  document.title=p.name+" — Mc|Tech|Labs";
 }
 function route(){
- var m=location.hash.match(/^#\/project\/([a-z0-9-]+)$/);
- if(m){var p=projectBySlug(m[1]);if(p){document.body.classList.add("on-project");renderProjectPage(p);window.scrollTo(0,0);return}}
- document.body.classList.remove("on-project");document.title="Mc|Tech|Labs — Build. Play. Peace.";
- if(location.hash&&location.hash.length>1){var t=document.querySelector(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},30)}
+ var h=location.hash||"#/";
+ var m=h.match(/^#\/project\/([a-z0-9-]+)$/);
+ if(m){var p=projectBySlug(m[1]);if(p){document.body.classList.add("on-project");document.body.dataset.route="project";renderProjectPage(p);window.scrollTo(0,0);return}}
+ document.body.classList.remove("on-project");
+ var page=h.replace(/^#\/?/,"")||"home";
+ if(["home","news","projects","library","podcasts","survey","contact"].indexOf(page)<0)page="home";
+ document.body.dataset.route=page;
+ document.title=(page==="home"?"Mc|Tech|Labs — Build. Play. Peace.":page.charAt(0).toUpperCase()+page.slice(1)+" — Mc|Tech|Labs");
+ document.querySelectorAll(".rail a.ic").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#/"+(page==="home"?"":page))});
+ document.querySelectorAll(".reveal").forEach(function(x){x.classList.add("in")});
+ window.scrollTo(0,0);
 }
-window.addEventListener("hashchange",route);
+window.addEventListenerwindow.addEventListener("hashchange",route);
 function el(id){return document.getElementById(id)}
 el("stProj").textContent=PROJECTS.length;el("stVer").textContent=VERSIONS.length;
 var mqItems=["McOS 2026.12.20.2","ARRO 4.1.4 · WAVE FALCON","McISLAND 1.0.1","McBOOT 1.0","McOS HOME 1.3","McOS LIVE 1.1.1 · CHRISTMAS","NEON BAY","DOO-DOO & SPYROLL","BUILD · PLAY · PEACE ☮"];
