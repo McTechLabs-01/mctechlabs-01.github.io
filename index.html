@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Mc|Tech|Labs — Build. Play. Peace.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#08080a;--bg2:#0e0e12;--card:#13131a;--card2:#191923;--line:#262633;
+ --ink:#f7f5ef;--mut:#a7a5b5;--dim:#73717f;
+ --yel:#ffd60a;--yel2:#ffe45c;--pink:#ff2e88;--pink2:#ff6aa9;--cyan:#22d3ee;--org:#ff7a1a;--grn:#34d399;
+ --r:20px;--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip;max-width:100vw}body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--yel);color:#000}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* ambient */
+.glow{position:fixed;inset:0;width:100vw;max-width:100vw;pointer-events:none;z-index:0;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;animation:drift 18s var(--ease) infinite alternate}
+.glow i:nth-child(1){width:520px;height:520px;background:#3a3000;top:-220px;right:-120px}
+.glow i:nth-child(2){width:460px;height:460px;background:#3d0a22;bottom:-200px;left:-160px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.12)}}
+main,header,footer{position:relative;z-index:1}
+/* nav */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(8,8,10,.78);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:Sora;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--yel) 0 55%,var(--pink) 55% 100%);display:grid;place-items:center;color:#000;font-size:19px;box-shadow:0 8px 24px rgba(255,214,10,.25);transition:transform .5s var(--ease)}
+.logo:hover .mark{transform:rotate(-8deg) scale(1.06)}
+.logo b{color:var(--yel)}.logo em{font-style:normal;color:var(--pink2)}
+nav.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav.links a{text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;padding:10px 13px;border-radius:99px;transition:.3s var(--ease)}
+nav.links a:hover{color:#000;background:var(--yel);transform:translateY(-1px)}
+.cta{background:var(--yel);color:#000!important}
+.cta:hover{background:var(--pink)!important;color:#fff!important}
+@media(max-width:820px){nav.links a{padding:9px 10px;font-size:13px}.logo{font-size:16px}}
+@media(max-width:560px){.nav{flex-wrap:wrap}nav.links{margin-left:0;justify-content:flex-start}}
+/* hero */
+.hero{padding-top:76px;padding-bottom:54px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--mut)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}}
+h1{font-family:Sora;font-size:clamp(44px,8.5vw,96px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:22px 0 18px}
+h1 .y{color:var(--yel)}h1 .p{color:var(--pink)}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.lede{font-size:clamp(17px,2.4vw,21px);color:var(--mut);max-width:680px}
+.lede b{color:var(--ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;padding:14px 24px;border-radius:99px;border:1px solid var(--line);background:var(--card);transition:.35s var(--ease);min-height:48px}
+.btn:hover{transform:translateY(-2px);border-color:var(--yel)}
+.btn.primary{background:var(--yel);color:#000;border-color:var(--yel);box-shadow:0 12px 34px rgba(255,214,10,.28)}
+.btn.primary:hover{background:var(--yel2);box-shadow:0 18px 44px rgba(255,214,10,.4)}
+.btn.pink{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 12px 34px rgba(255,46,136,.3)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:.4s var(--ease)}
+.stat:hover{transform:translateY(-4px);border-color:#3a3a4d}
+.stat b{font-family:Sora;font-size:34px;display:block;letter-spacing:-.02em}
+.stat span{color:var(--mut);font-size:13px;font-weight:600}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.hero{padding-top:44px}}
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--yel);color:#000;overflow:hidden;padding:11px 0;max-width:100vw}
+.marquee div{display:flex;gap:34px;white-space:nowrap;font-family:Sora;font-weight:800;font-size:15px;animation:scroll 26s linear infinite;width:max-content}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:72px 0 8px;scroll-margin-top:84px}
+.kick{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--pink2)}
+h2{font-family:Sora;font-size:clamp(32px,5vw,52px);letter-spacing:-.03em;line-height:1.05;margin:10px 0 12px}
+.sub{color:var(--mut);max-width:680px;font-size:16.5px}
+.reveal{opacity:1;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+/* featured */
+.feat{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;margin-top:34px}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+.fcard{border:1px solid var(--line);border-radius:26px;padding:28px;background:linear-gradient(160deg,var(--card2),var(--card));position:relative;overflow:hidden;transition:.45s var(--ease)}
+.fcard:hover{transform:translateY(-5px);border-color:#41415a}
+.fcard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--yel),var(--pink))}
+.fcard h3{font-family:Sora;font-size:26px;letter-spacing:-.02em;margin:10px 0 8px}
+.fcard p{color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:99px;background:#000;border:1px solid var(--line);color:var(--yel)}
+.tag.pink{color:var(--pink2)}.tag.cyan{color:var(--cyan)}
+.fcard .go{display:inline-block;margin-top:18px;font-weight:700;color:var(--yel);text-decoration:none}
+.fcard .go:hover{text-decoration:underline}
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;font-size:13.5px;padding:10px 17px;border-radius:99px;transition:.3s var(--ease)}
+.chip:hover{color:var(--ink);transform:translateY(-1px)}
+.chip.on{background:var(--yel);color:#000;border-color:var(--yel)}
+.chip.on.pink{background:var(--pink);color:#fff;border-color:var(--pink)}
+/* project grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.proj{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--card);transition:.4s var(--ease);display:flex;flex-direction:column;animation:pop .5s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.proj:hover{transform:translateY(-4px);border-color:#41415a;background:var(--card2)}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.proj h3{font-family:Sora;font-size:19px;letter-spacing:-.015em;line-height:1.2}
+.ver{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:#000;background:var(--yel);padding:4px 9px;border-radius:7px;white-space:nowrap}
+.ver.pink{background:var(--pink);color:#fff}.ver.grey{background:#2a2a38;color:var(--mut)}
+.proj p{color:var(--mut);font-size:14px;margin:9px 0 14px;flex:1}
+.meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.status{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.status.live{color:var(--grn);border-color:#14532d}.status.beta{color:var(--yel);border-color:#574a00}
+.status.legacy{color:var(--pink2);border-color:#571233}.status.concept{color:var(--cyan);border-color:#164e63}
+.proj a.ext{font-size:13px;font-weight:700;color:var(--yel);text-decoration:none;margin-left:auto;padding:8px 4px}
+.proj a.ext:hover{text-decoration:underline}
+/* version library */
+.lib{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;margin-top:30px;align-items:start}
+@media(max-width:860px){.lib{grid-template-columns:minmax(0,1fr)}}
+.submenu{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:12px;position:sticky;top:92px;max-height:72vh;overflow:auto}
+@media(max-width:860px){.submenu{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:7px;width:100%}.submenu button{max-width:100%}}
+.submenu h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--dim);padding:6px 10px 10px;text-transform:uppercase}
+@media(max-width:860px){.submenu h4{width:100%}}
+.submenu button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;color:var(--mut);font-weight:600;font-size:14px;padding:10px 12px;border-radius:12px;transition:.28s var(--ease)}
+@media(max-width:860px){.submenu button{width:auto;border:1px solid var(--line);border-radius:99px;padding:9px 14px}}
+.submenu button:hover{background:var(--card2);color:var(--ink);transform:translateX(3px)}
+@media(max-width:860px){.submenu button:hover{transform:none}}
+.submenu button.on{background:var(--yel);color:#000}
+.submenu button .n{font-family:"JetBrains Mono",monospace;font-size:11px;opacity:.65}
+.search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:99px;color:var(--ink);padding:14px 20px;font-size:15px;outline:none;transition:.3s}
+.search:focus{border-color:var(--yel);box-shadow:0 0 0 4px rgba(255,214,10,.15)}
+.timeline{margin-top:18px;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--yel),var(--pink),transparent);border-radius:2px}
+.vrow{position:relative;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:17px 19px;margin-bottom:11px;transition:.35s var(--ease);animation:pop .45s var(--ease) both}
+.vrow:hover{border-color:#41415a;transform:translateX(4px)}
+.vrow::before{content:"";position:absolute;left:-25px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--yel);border:3px solid var(--bg)}
+.vrow.pink::before{background:var(--pink)}
+.vrow .vh{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vrow h3{font-family:Sora;font-size:16.5px}
+.vrow .vv{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--yel);font-size:13px}
+.vrow .vd{color:var(--dim);font-size:12.5px;font-weight:600;margin-left:auto}
+.vrow p{color:var(--mut);font-size:14px;margin-top:6px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:34px;text-align:center;color:var(--mut)}
+/* original map */
+.map9{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+@media(max-width:860px){.map9{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.map9{grid-template-columns:1fr}}
+.m9{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);transition:.35s var(--ease)}
+.m9:hover{transform:translateY(-3px);border-color:var(--pink)}
+.m9 b{font-family:Sora;display:block;margin-bottom:5px}
+.m9 span{color:var(--mut);font-size:13.5px}
+.m9 .arrow{color:var(--yel);font-weight:800}
+/* podcasts */
+.pods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+@media(max-width:860px){.pods{grid-template-columns:1fr}}
+.pod{border-radius:24px;padding:26px;border:1px solid var(--line);transition:.4s var(--ease)}
+.pod:hover{transform:translateY(-4px)}
+.pod:nth-child(1){background:linear-gradient(150deg,#2a2400,var(--card))}
+.pod:nth-child(2){background:linear-gradient(150deg,#2b0a1c,var(--card))}
+.pod:nth-child(3){background:linear-gradient(150deg,#0a2430,var(--card))}
+.pod h3{font-family:Sora;font-size:22px;margin:10px 0 7px}
+.pod p{color:var(--mut);font-size:14.5px}
+.wave{display:flex;gap:3px;align-items:center;height:30px}
+.wave i{width:4px;border-radius:3px;background:var(--yel);animation:wv 1.2s ease-in-out infinite}
+.pod:nth-child(2) .wave i{background:var(--pink)}.pod:nth-child(3) .wave i{background:var(--cyan)}
+@keyframes wv{50%{transform:scaleY(.35)}}
+/* forms */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:26px}
+.panel h3{font-family:Sora;font-size:21px;margin-bottom:6px}
+.panel p{color:var(--mut);font-size:14.5px}
+label{display:block;font-weight:700;font-size:13.5px;margin:18px 0 8px}
+select,textarea,input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;color:var(--ink);padding:13px 15px;min-height:48px;outline:none;transition:.3s}
+select:focus,textarea:focus,input:focus{border-color:var(--yel)}
+textarea{min-height:96px;resize:vertical}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios button{border:1px solid var(--line);background:var(--bg2);color:var(--mut);font-weight:700;padding:10px 16px;border-radius:99px;transition:.3s var(--ease)}
+.radios button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.note{font-size:12.5px;color:var(--dim);margin-top:12px}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:44px 0 54px;color:var(--mut);font-size:14px}
+.foot{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer a{color:var(--yel);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+/* separate project pages */
+.proj{cursor:pointer}.proj .open{font-size:13px;font-weight:800;color:var(--yel);margin-left:auto;padding:8px 4px}
+#projectPage{display:none;padding:54px 0 20px}
+body.on-project #homePage{display:none}body.on-project #projectPage{display:block}
+.back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:800;color:var(--yel);border:1px solid var(--line);background:var(--card);padding:11px 18px;border-radius:99px;transition:.3s var(--ease)}
+.back:hover{transform:translateX(-3px);border-color:var(--yel)}
+.pp-hero{margin-top:26px;border:1px solid var(--line);border-radius:30px;padding:clamp(28px,5vw,52px);background:linear-gradient(150deg,var(--card2),var(--card));position:relative;overflow:hidden}
+.pp-hero::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--yel),var(--pink),var(--cyan))}
+.pp-hero h1{font-size:clamp(38px,7vw,72px);margin:16px 0 14px}
+.pp-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px;align-items:start}
+@media(max-width:860px){.pp-grid{grid-template-columns:1fr}}
+.pp-panel{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:26px}
+.pp-panel h2{font-size:28px}.pp-panel p{color:var(--mut);margin-top:10px}
+.pp-facts{display:grid;gap:12px}.pp-fact{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:11px}
+.pp-fact span{color:var(--dim);font-weight:700;font-size:13px}.pp-fact b{text-align:right}
+.pp-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:760px){.related{grid-template-columns:1fr}}
+.rel{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:19px;text-decoration:none;transition:.35s var(--ease)}
+.rel:hover{transform:translateY(-3px);border-color:var(--pink)}.rel b{font-family:Sora;display:block}.rel span{color:var(--mut);font-size:13px}
+.submenu a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;padding:10px 12px;border-radius:12px;transition:.28s var(--ease)}
+.submenu a:hover{background:var(--card2);color:var(--ink);transform:translateX(3px)}
+.submenu a .n{font-family:"JetBrains Mono",monospace;font-size:11px;opacity:.65}
+@media(max-width:860px){.submenu a{border:1px solid var(--line);border-radius:99px;padding:9px 14px}.submenu a:hover{transform:none}}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
+.post{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:26px;transition:.35s var(--ease)}
+.post:hover{transform:translateY(-4px);border-color:var(--pink)}
+.post time{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--yel);font-weight:700}
+.post h3{font-size:24px;margin:10px 0}.post p{color:var(--mut)}
+.shot{margin-top:22px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#17171f,#0c0c12)}
+.shotbar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}.shotbar i{width:11px;height:11px;border-radius:50%;background:var(--pink)}.shotbar i:nth-child(2){background:var(--yel)}.shotbar i:nth-child(3){background:var(--cyan)}
+.shotbody{padding:34px 26px;text-align:center}.shotbody b{font-family:Sora;font-size:clamp(26px,5vw,44px);display:block}
+.shotbody span{color:var(--mut);font-size:13px}.shotpill{display:inline-block;margin-top:16px;padding:9px 18px;border-radius:99px;background:linear-gradient(90deg,var(--yel),var(--pink));color:#000;font-weight:800;font-size:13px}
+/* icon-only vertical-middle sidebar */
+body{padding-left:68px}header nav.links{display:none}
+.rail{position:fixed;left:0;top:0;bottom:0;width:68px;z-index:60;display:flex;flex-direction:column;align-items:center;padding:14px 0;background:rgba(12,12,18,.92);backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+.rail .rmark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-family:Sora;font-weight:800;color:#000;background:linear-gradient(135deg,var(--yel),var(--pink));text-decoration:none}
+.rail nav{display:flex;flex-direction:column;gap:8px;align-items:center}
+.rail .mid{margin:auto 0} /* main icons vertically centered */
+.rail .bot{display:flex;flex-direction:column;gap:8px;align-items:center}
+.rail a.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;text-decoration:none;font-size:20px;color:var(--mut);border:1px solid transparent;transition:.3s var(--ease);position:relative}
+.rail a.ic:hover{color:#000;background:var(--yel);transform:translateX(2px)}
+.rail a.ic:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:640px){body{padding-left:56px}.rail{width:56px}.rail a.ic{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+/* FIX 2026-12-22: rail must never overlap content; hero contrast.
+   Do not rely on body padding (host shells can reset it): offset every
+   top-level region explicitly and keep the rail opaque. */
+:root{--rail:72px}
+html{background:#07070a!important;color-scheme:dark}
+body{padding-left:0!important;background:#07070a!important;color:#f7f5ef!important}
+header,main,footer{margin-left:var(--rail);width:calc(100% - var(--rail));box-sizing:border-box}
+.glow{left:var(--rail);width:calc(100vw - var(--rail))}
+.glow i{opacity:.26}
+.rail{width:var(--rail);background:#0b0b11;backdrop-filter:none;-webkit-backdrop-filter:none}
+.wrap{width:100%;box-sizing:border-box}
+.hero h1{color:#ffffff}
+.hero .lede{color:#cfcdd9}
+.hero .pill{background:#13131a;color:#d8d6e2;border-color:#343444}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{min-width:0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ :root{--rail:56px}
+ .rail{width:56px}
+ .wrap{padding:0 16px}
+ .hero{padding-top:36px}
+ .hero h1{font-size:clamp(38px,12vw,54px)}
+ .pill{max-width:100%}
+ .btns .btn{padding:13px 18px}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+
+<aside class="rail" aria-label="Sidebar">
+ <a class="rmark" href="#top" aria-label="Mc|Tech|Labs home" title="Home">M</a>
+ <nav class="mid" aria-label="Main">
+  <a class="ic" href="#top" aria-label="Home" title="Home">⌂</a>
+  <a class="ic" href="#news" aria-label="News" title="News">📰</a>
+  <a class="ic" href="#projects" aria-label="Projects" title="Projects">▦</a>
+  <a class="ic" href="#library" aria-label="Version Library" title="Version Library">🗂</a>
+  <a class="ic" href="#podcasts" aria-label="Podcasts" title="Podcasts">🎙</a>
+ </nav>
+ <div class="bot">
+  <a class="ic" href="#survey" aria-label="Survey / Settings" title="Survey">⚙</a>
+  <a class="ic" href="#contact" aria-label="Contact" title="Contact">✉</a>
+ </div>
+</aside>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><span class="mark">M</span><span>Mc<b>|</b>Tech<b>|</b><em>Labs</em></span></a>
+ <nav class="links" aria-label="Main">
+  <a href="#news">News</a><a href="#projects">Projects</a><a href="#library">Version Library</a><a href="#podcasts">Podcasts</a>
+  <a href="#survey">Survey</a><a href="#contact">Contact</a>
+  <a class="cta" href="https://getmcos.lovable.app" target="_blank" rel="noopener">Get McOS ↗</a>
+ </nav>
+</div></header>
+
+<main id="top"><div id="homePage">
+<div class="wrap hero">
+ <span class="pill"><span class="dot"></span> The new home of everything Mc|Tech|Labs — rebuilt from the original</span>
+ <h1>Build. Play.<br><span class="y">Peace.</span> <span class="outline">Repeat.</span></h1>
+ <p class="lede">An operating system for <b>old people and old PCs kids have and hate</b> — plus browsers, games, podcasts, boot magic and a Dynamic Island for Windows. Every project. Every version. <b>One library.</b></p>
+ <div class="btns">
+  <a class="btn primary" href="#library">Browse the Version Library ↓</a>
+  <a class="btn pink" href="#projects">See all projects</a>
+  <a class="btn" href="https://www.youtube.com/@GetMcOS" target="_blank" rel="noopener">▶ McOS on YouTube</a>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="stProj">—</b><span>projects, old &amp; new</span></div>
+  <div class="stat"><b id="stVer">—</b><span>versions in the library</span></div>
+  <div class="stat"><b>9</b><span>original pages, reborn</span></div>
+  <div class="stat"><b>1</b><span>mission: peace ☮</span></div>
+ </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<div class="wrap">
+<section id="featured" class="reveal">
+ <span class="kick">Right now</span><h2>The headline acts</h2>
+ <div class="feat">
+  <article class="fcard"><span class="tag">FLAGSHIP · 2026.12.20.2</span><h3>McOS on Linux</h3>
+   <p>The regular McOS now. Folded-ribbon logo everywhere, direct kernel boot with GRUB out of the normal path, hold-power menu, Roblox in the Store, and a Boot Manager built to look expensive. Honest status: still being made faster on real hardware — that's the mission, not a footnote.</p>
+   <a class="go" href="#/project/mcos-on-linux">Open McOS page →</a> &nbsp; <a class="go" href="https://getmcos.lovable.app" target="_blank" rel="noopener">Download at getmcos ↗</a></article>
+  <article class="fcard"><span class="tag pink">BROWSER · 4.1.1</span><h3>Arro Browser</h3>
+   <p>Wave Falcon logo that recolors with your accent — even in the Windows taskbar. Profiles, password manager, tab sleeping, Arro Shield, mouse gestures.</p>
+   <a class="go" href="#/project/arro-browser">Open Arro page →</a></article>
+  <article class="fcard"><span class="tag cyan">NEW · 1.0.1</span><h3>McIsland</h3>
+   <p>Dynamic Island for Windows: music, timer, battery, weather and clipboard in one smooth-expanding island. 1.0.1 fixed the clipping.</p>
+   <a class="go" href="#/project/mcisland">Open McIsland page →</a></article>
+ </div>
+</section>
+
+<section id="news" class="reveal">
+ <span class="kick">News / blog</span><h2>Fresh from the lab.</h2>
+ <p class="sub">Recent releases, newest first. Every post links to its project page.</p>
+ <div class="news" id="newsGrid"></div>
+</section>
+
+<section id="projects" class="reveal">
+ <span class="kick">Try Products — the full catalogue</span><h2>All of our projects.<br>Yes, <span style="color:var(--pink)">all</span> of them.</h2>
+ <p class="sub">From the original site's McOS 2.1 and Nova Browser to today's Arro 4.1.1 and McBoot. Filter by family — statuses are honest, including the legacy and the not-yet-finished.</p>
+ <div class="filters" id="catFilters" role="group" aria-label="Filter projects by category"></div>
+ <div class="grid" id="projGrid"></div>
+</section>
+
+<section id="library" class="reveal">
+ <span class="kick">Version Library</span><h2>Every version,<br>one submenu away.</h2>
+ <p class="sub">Pick a project from the submenu — or search across everything. Newest first, with what actually changed and where it really stands.</p>
+ <div class="lib">
+  <aside class="submenu" id="submenu" aria-label="Version Library projects"><h4>Projects ▾</h4></aside>
+  <div>
+   <input class="search" id="vSearch" type="text" placeholder="Search versions… try “Wave Falcon”, “1.19”, “USB”" aria-label="Search versions">
+   <div class="timeline" id="timeline"></div>
+  </div>
+ </div>
+</section>
+
+<section id="original" class="reveal">
+ <span class="kick">From sites.google.com/view/mctechofficial</span><h2>The original 9 pages,<br>reborn properly.</h2>
+ <p class="sub">Same yellow, black and pink. Same mission of peace. But the broken bits are fixed: the MOCC page that 404'd and the blank Nova page now live here for real.</p>
+ <div class="map9" id="map9"></div>
+</section>
+
+<section id="podcasts" class="reveal">
+ <span class="kick">Doo-Doo podcasts &amp; friends</span><h2>Press play.</h2>
+ <div class="pods">
+  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>Doo-Doo Podcast</h3><p>8 episodes of Doo-Doo — the pug who later starred in his own platformer, Raincoat Rescue, alongside Spyroll.</p></article>
+  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>Nova Cast</h3><p>The Nova Browser companion cast — browser talk from the era when Nova was the flagship.</p></article>
+  <article class="pod"><div class="wave" aria-hidden="true"></div><h3>McTechLabs Podcast</h3><p>The lab notebook in audio form: what we're building, breaking, and rebuilding next.</p></article>
+ </div>
+ <p class="sub" style="margin-top:20px">Video lives on YouTube: <a href="https://www.youtube.com/@GetMcOS" target="_blank" rel="noopener" style="color:var(--yel);font-weight:700">@GetMcOS ↗</a> (the McOS channel) — the original site pointed to @McTechOfficial, and Discord community — coming soon.</p>
+</section>
+
+<section id="survey" class="reveal">
+ <span class="kick">Survey</span><h2>Tell us what to build next.</h2>
+ <div class="two">
+  <div class="panel"><h3>60-second survey</h3><p>Pick your answers, then send them by email — no fake submit button, your mail app does the real sending.</p>
+   <label for="svFav">Favourite project?</label><select id="svFav"></select>
+   <label>How's McOS speed on your hardware?</label>
+   <div class="radios" id="svSpeed">
+    <button type="button">Blazing</button><button type="button">Fine</button><button type="button">Laggy</button><button type="button">Haven't tried</button>
+   </div>
+   <label for="svNext">What should we build next?</label>
+   <textarea id="svNext" placeholder="A McOS fridge? Arro for phones? Go wild…"></textarea>
+   <div class="btns"><a class="btn primary" id="svSend" href="#">Send survey by email ↗</a></div>
+   <p class="note">Opens your mail app addressed to the lab. Nothing is sent until you press send there.</p>
+  </div>
+  <div class="panel" id="contact"><h3>Contact the lab</h3>
+   <p>As listed on the original site:</p>
+   <p style="margin-top:14px;font-size:18px"><a href="mailto:Cookingwithcurry@gmail.com" style="color:var(--yel);font-weight:800;text-decoration:none">Cookingwithcurry@gmail.com</a></p>
+   <label for="ctTopic">Topic</label>
+   <select id="ctTopic"><option>McOS help / bug</option><option>Arro Browser</option><option>Games &amp; podcasts</option><option>Just saying hi</option><option>Something else</option></select>
+   <label for="ctMsg">Message</label>
+   <textarea id="ctMsg" placeholder="Hey Mc|Tech|Labs…"></textarea>
+   <div class="btns"><a class="btn pink" id="ctSend" href="#">Write the email ↗</a>
+   <button class="btn" id="ctCopy" type="button">Copy message</button></div>
+   <p class="note" id="ctNote">McOS downloads, accounts and support also live at <a href="https://getmcos.lovable.app" target="_blank" rel="noopener" style="color:var(--yel)">getmcos.lovable.app</a>.</p>
+  </div>
+ </div>
+</section>
+</div>
+</div><div id="projectPage" class="wrap" aria-live="polite"></div></main>
+
+<footer><div class="wrap foot">
+ <div><div class="logo" style="margin-bottom:8px"><span class="mark">M</span><span>Mc<b>|</b>Tech<b>|</b><em>Labs</em></span></div>
+ <p>Our OS, our lab, our peace mission. ☮<br>Rebuilt from the original mctechofficial site.</p></div>
+ <div><p><a href="#news">News</a> · <a href="#projects">Projects</a> · <a href="#library">Version Library</a> · <a href="#podcasts">Podcasts</a></p>
+ <p style="margin-top:8px"><a href="https://getmcos.lovable.app" target="_blank" rel="noopener">getmcos</a> · <a href="https://www.youtube.com/@GetMcOS" target="_blank" rel="noopener">YouTube @GetMcOS</a> · <a href="mailto:Cookingwithcurry@gmail.com">Cookingwithcurry@gmail.com</a></p></div>
+</div></footer>
+
+<script>
+var PROJECTS=[
+{name:"McOS on Linux",cat:"McOS",ver:"2026.12.20.2",cls:"",status:"live",st:"Live download",desc:"The main McOS: a full desktop for old PCs and the people who love them. Folded-ribbon logo, premium Boot Manager, direct kernel boot, hold-power menu, Store with Roblox. Speed on real hardware is the ongoing boss fight.",link:"https://getmcos.lovable.app",linkT:"Get McOS ↗"},
+{name:"getmcos",cat:"McOS",ver:"Web",cls:"pink",status:"live",st:"Live",desc:"The McOS website: accounts, Cloud Files, devices, product keys, activation, downloads and the admin-run changelog. Where every McOS release lands first.",link:"https://getmcos.lovable.app",linkT:"Visit ↗"},
+{name:"McOS Home",cat:"Windows apps",ver:"1.3.0",cls:"",status:"live",st:"Live",desc:"The all-in-one Windows hub: account, Cloud Files, Notes, Photos, Devices, USB Maker, USB Doctor, Keys, News and Support — slim icon rail, icons in the vertical middle, auto-updates."},
+{name:"Arro Browser",cat:"Browsers",ver:"4.1.1",cls:"pink",status:"live",st:"Published stable",link:"https://arroupdates.lovable.app/api/public/installer/stable/4.1.1/Arro-Browser-Setup-4.1.1.exe",linkT:"Download Arro 4.1.1 ↗",desc:"Our browser, mega-packed: workspaces, vertical tabs, tab sleeping, profiles with a “Who's using Arro?” picker, password manager, Arro Shield, gestures — and the Wave Falcon logo that recolors with your accent."},
+{name:"McIsland",cat:"Windows apps",ver:"1.0.1",cls:"",status:"beta",st:"Fresh",desc:"Dynamic Island for Windows. Music, timer, battery, weather and clipboard in one island that expands buttery-smooth. 1.0.1 fixed the half-cut-off clipping."},
+{name:"McBoot",cat:"Windows apps",ver:"1.0.0",cls:"",status:"beta",st:"Test on yours first",desc:"Change your Windows boot logo and spinner in one all-auto app — smooth McOS badge animation, fun presets, typed-confirm apply, one-tap Restore. No manual blue-screen Secure Boot stuff in Easy Auto mode."},
+{name:"McOS Live",cat:"Windows apps",ver:"1.1 Seasons",cls:"",status:"live",st:"Tested on Windows",desc:"Live wallpapers for Windows, the friendly way: all 29 designs animated across every season, auto-season opt-in (off by default, so nobody gets mad), resource-friendly pausing."},
+{name:"USB Maker",cat:"Windows apps",ver:"1.8 → Home",cls:"grey",status:"legacy",st:"Merged into McOS Home",desc:"The fast, stable bootable-USB maker that retired Rufus in this house. Now lives inside McOS Home, with ISO Library, SHA-256 verification and USB Doctor for corrupted drives."},
+{name:"McOS Games + Turbo",cat:"Games",ver:"1.0",cls:"pink",status:"beta",st:"Windows build",desc:"A full game launcher (Library, Store, Awards, Friends) plus McOS Turbo: 4 cars, 3 tracks, 5 AI rivals, drift-charges-boost, minimap, controller and touch support."},
+{name:"Neon Bay",cat:"Games",ver:"Upgraded",cls:"pink",status:"live",st:"Playable",desc:"Open-city game with 60 voiced residents, subtitles, tokens, paint, radio, nitro, map, photo mode, weather, achievements and missions. Cursing setting: Off / When Mad / Always."},
+{name:"Doo-Doo & Spyroll",cat:"Games",ver:"Raincoat Rescue",cls:"pink",status:"live",st:"Playable",desc:"A platformer starring Doo-Doo the pug (dash!) and Spyroll (glide!): 4 levels, a boss, and Kevin dropping hints. Verdict on delivery: “amazing”."},
+{name:"Las Venturas",cat:"Games",ver:"0.3.0",cls:"grey",status:"beta",st:"Phase 3",desc:"Fan-made open-world city in Electron + Three.js. Phase 3 passed a 57-check headless playthrough; the real Windows hardware test is the final boss."},
+{name:"Webcraft",cat:"Games",ver:"Web",cls:"grey",status:"concept",st:"In the lab",desc:"Blocky building in the browser — the web cousin of Mini Block World, carrying the build-anywhere spirit forward."},
+{name:"McOS Console",cat:"McOS",ver:"1.2",cls:"grey",status:"beta",st:"Separate line",desc:"Fullscreen tile dashboard, no lock screen or taskbar — apps borderless, Win/Esc goes Home. Its own /console update feed, never mixed with desktop McOS."},
+{name:"McOS TV",cat:"McOS",ver:"v1.0",cls:"grey",status:"legacy",st:"v1.1 planned",desc:"McOS for the big screen. v1.0 shipped; v1.1 (XFCE desktop, smarter rendering) is planned but not shippable yet — honest status, no fake download."},
+{name:"McOS Mobile",cat:"McOS",ver:"Concept",cls:"grey",status:"concept",st:"On the roadmap",desc:"The McOS idea in your pocket. Listed here because the family isn't complete without it — no download until there's something real to hold."},
+{name:"McOS Custom Kernel",cat:"McOS",ver:"3.2.0",cls:"grey",status:"legacy",st:"Classic line",desc:"The from-scratch custom-kernel desktop where it all started — McOS 2.1, 3.1.9, the Insiders Beta and the Old builds from the original site. Kept as-is, with respect."},
+{name:"Mc|Tech|Sites",cat:"Web",ver:"Builder",cls:"",status:"concept",st:"Designs ready",desc:"A Google Sites-style website builder of our own: dashboard → drag-and-drop editor → preview → publish at /s/your-site. Lock screen and all: “We're Working On Something Great.”"},
+{name:"Nova Browser",cat:"Browsers",ver:"Original",cls:"grey",status:"legacy",st:"Legacy — page fixed here",desc:"The original flagship browser from mctechofficial, with its own Nova Cast. Its old Try Nova page was blank; this entry is its proper home now. Arro carries the torch."},
+{name:"MOCC",cat:"Originals",ver:".mocc",cls:"grey",status:"legacy",st:"Legacy — 404 fixed here",desc:"The .mocc format and its sample files from the original site. The old MOCC page 404'd; the samples' story lives here instead of a dead link."},
+{name:"Eclipse Protocol",cat:"Games",ver:"itch.io",cls:"grey",status:"legacy",st:"Original release",link:"https://mctechofficial.itch.io/eclipse-protocol",linkT:"Play on itch.io ↗",desc:"The Eclipse game from the original site's own page, released on itch.io. A piece of lab history that earned its own page then — and its card now."},
+{name:"Mini Block World",cat:"Games",ver:"Original",cls:"grey",status:"legacy",st:"Legacy",desc:"The original block-building world from mctechofficial — ancestor of Webcraft and proof the lab has always loved building things."},
+{name:"Mc|Tech|VM",cat:"Originals",ver:"Original",cls:"grey",status:"legacy",st:"Legacy",desc:"The lab's own virtual machine from the original Try Products page — run Mc|Tech| worlds inside your world."},
+{name:"Doo-Doo Podcast",cat:"Podcasts",ver:"8 eps",cls:"pink",status:"legacy",st:"Complete run",desc:"Eight episodes with Doo-Doo, from the original Doo-Doo podcasts page. The pug went on to star in Raincoat Rescue."},
+{name:"Nova Cast",cat:"Podcasts",ver:"Cast",cls:"pink",status:"legacy",st:"Legacy",desc:"The Nova Browser companion podcast — browser talk from the Nova era."},
+{name:"McTechLabs Podcast",cat:"Podcasts",ver:"Cast",cls:"pink",status:"legacy",st:"Legacy",desc:"The lab's own cast: builds, breaks and rebuilds, narrated."}
+];
+var VERSIONS=[
+{p:"McOS on Linux",v:"2026.12.20.2",d:"Dec 2026 · getmcos download",pink:1,t:"GRUB out of the normal path (direct kernel boot), hold-power menu, folded-ribbon logo replacing the old rainbow badge everywhere, generic app icons fixed, Roblox in the Store via Sober. Rollbacks kept published."},
+{p:"McOS on Linux",v:"2026.12.20",d:"Dec 2026",t:"GPU presentation work, Booster, battery popup + saver, on-screen keyboard, tablet mode, Boot Manager tiles, performance fixes, Downloads bridge."},
+{p:"McOS on Linux",v:"1.19.0",d:"Dec 2026",t:"Sound working on Surface hardware; speed still the fight. The genuine build later found renamed on a fake “official” site — official is getmcos only."},
+{p:"McOS on Linux",v:"1.17.0-linux",d:"Dec 2026 · OTA stable",t:"Payload-only OTA release: activation plus the “Microsoft move” watermark for unactivated installs, existing ones included."},
+{p:"McOS on Linux",v:"1.16.0",d:"Dec 2026",t:"Speed-optimization pass reviewed and merged selectively. Hardware verdict: still laggy on the Surface — the full-recompose wall identified."},
+{p:"McOS on Linux",v:"1.15.0",d:"Dec 2026",t:"Native vector UI redo of everything, Dynamic Island included — no pixel drawing, no web shell. Crisp at any size."},
+{p:"McOS on Linux",v:"1.12.0",d:"Dec 2026",t:"Legacy branding removed; About shows McOS on Linux, 64-bit, real Linux kernel. Our OS."},
+{p:"McOS on Linux",v:"1.7 – 1.11",d:"The early Linux line",t:"The run that turned McOS-on-Linux into “the regular one”: desktop, Store, updates, activation and hardware testing on Surface, Optiplex and friends."},
+{p:"Arro Browser",v:"4.1.1",d:"Dec 2026 · stable",pink:1,t:"Hotfix: Wave Falcon taskbar/shortcut recoloring that actually sticks, including pinned icons. Verified live, byte-exact."},
+{p:"Arro Browser",v:"4.1.0",d:"Dec 2026 · stable",t:"Mega pack 2: password manager + autofill, bookmark folders, reading list, tab hover previews, force dark, mouse gestures, PDF tools, profiles with the “Who's using Arro?” picker, Wave Falcon logo."},
+{p:"Arro Browser",v:"4.0.0",d:"Dec 2026 · stable",t:"The first mega pack on top of 3.3: workspaces, vertical tabs, tab sleeping, reader, screenshot/translate, Arro Shield, media hub + PiP, snapshots, McOS sync."},
+{p:"Arro Browser",v:"3.3.0",d:"The foundation",t:"The Arro that 4.0 had to beat — and did, additively, without throwing away what worked."},
+{p:"McIsland",v:"1.0.1",d:"Dec 2026",pink:1,t:"Clipping fix: no more half-cut-off island. Music, timer, battery, weather, clipboard — smooth expand."},
+{p:"McIsland",v:"1.0.0",d:"Dec 2026",t:"Surprise launch: Dynamic Island for Windows, born from a “what should we build?” evening."},
+{p:"McBoot",v:"1.0.0",d:"Dec 2026",t:"All-auto boot logo + spinner changer: unified badge→McOS→gradient-bar animation at 60fps, presets (Ribbon, Santa, Mc|Tech|Labs, Doo-Doo, custom), BCD backup gate, typed APPLY, Restore page. Microsoft's loader never overwritten."},
+{p:"McOS Live",v:"1.1.0 Seasons",d:"Dec 2026",pink:1,t:"All seasons, all 29 wallpapers live with designs unchanged, auto-season opt-in default OFF."},
+{p:"McOS Live",v:"1.0.0",d:"Dec 2026",t:"Custom live-wallpaper app after the paywall said no: winter pack bundled, new wallpapers from getmcos, tray auto-start, wallpaper resumes. “Looks beutifle.”"},
+{p:"McOS Home",v:"1.3.0",d:"Dec 2026",pink:1,t:"Account-synced Notes, Photos gallery, ISO Library with SHA-256 verify, dashboard widgets, six accent presets, backup reminders. USB Doctor repairs corrupted drives with typed-confirm safety."},
+{p:"McOS Home",v:"1.2.x",d:"Dec 2026",t:"USB Maker merged into Home — one hub for account, Cloud Files, Devices, Keys, News and Support. Support email wired up and tested."},
+{p:"USB Maker",v:"1.8",d:"Final standalone line",t:"Fast and stable enough to retire Rufus. Then merged into McOS Home so there's one app to open, not five."},
+{p:"getmcos",v:"Accounts + Cloud",d:"Dec 2026 · live",t:"Sign-up, Cloud Files, devices, product keys, activation API, admin panel for content/changelog/releases, slide-in downloads, slim icon-rail sidebar, passkey sign-in."},
+{p:"McOS Games + Turbo",v:"1.0",d:"Dec 2026",t:"Launcher with Library/Store/Awards/Friends/Settings and achievements, plus Turbo racing: drift-charges-boost, 5 AI rivals, Shift+Tab overlay, tray and notifications."},
+{p:"Neon Bay",v:"Upgraded",d:"Dec 2026",t:"Lil Mc Tech intro, main menu, smoother NPC voices, cursing setting (mad NPCs complain first, then curse — never friendly cursing), tokens/paint/radio/nitro/map/photo/weather/achievements/missions."},
+{p:"Neon Bay",v:"Original",d:"Dec 2026",t:"Open city, 60 residents with stable device voices and subtitles."},
+{p:"Doo-Doo & Spyroll",v:"Raincoat Rescue",d:"Dec 2026",pink:1,t:"4 levels + boss. Doo-Doo dashes, Spyroll glides, Kevin hints. Built from a “surprise me”."},
+{p:"Las Venturas",v:"0.3.0 · Phase 3",d:"Dec 2026",t:"57-check headless playthrough passed. Procedural models, LAN sync; Windows hardware test still the real check."},
+{p:"Las Venturas",v:"Phase 1–2",d:"2026",t:"The city rises: Electron + Three.js open world, phase by phase."},
+{p:"McOS Console",v:"1.2",d:"Xbox treatment",t:"Tile dashboard refresh. Safety note kept honest: not published to the /console feed as-is."},
+{p:"McOS TV",v:"v1.0",d:"Shipped",t:"The TV build that shipped. v1.1 approved on paper (XFCE, pixman fallback) — no shippable ISO yet."},
+{p:"McOS Custom Kernel",v:"3.2.0",d:"Classic",t:"Custom-kernel desktop, final form of the original line. Kept as-is; Linux McOS is the regular one now."},
+{p:"McOS Custom Kernel",v:"3.1.9",d:"Original site",t:"The build the original mctechofficial Try Products page offered."},
+{p:"McOS Custom Kernel",v:"2.1",d:"Original site",t:"Early McOS from the original site — where the yellow/black/pink era began."},
+{p:"McOS Custom Kernel",v:"Insiders Beta + Old",d:"Original site",t:"The Insiders Beta channel and the Old builds archive, exactly as the original page listed them."},
+{p:"Nova Browser",v:"Original",d:"mctechofficial era",t:"Flagship browser of the original site, with Nova Cast alongside. Its Try Nova page was blank — fixed by this library."},
+{p:"MOCC",v:".mocc samples",d:"mctechofficial era",t:"Sample .mocc files from the original MOCC page — which 404'd. Recorded here so the format isn't lost."},
+{p:"Eclipse Protocol",v:"itch.io release",d:"mctechofficial era",t:"Eclipse got its own page on the original site and a release on itch.io."},
+{p:"Mini Block World",v:"Original",d:"mctechofficial era",t:"The first block world. Webcraft is its web descendant."},
+{p:"Mc|Tech|VM",v:"Original",d:"mctechofficial era",t:"The lab virtual machine from Try Products."},
+{p:"Mc|Tech|Sites",v:"Builder designs",d:"2026",t:"Dashboard → drag-and-drop editor → preview → publish at /s/<slug>, with copy-paste build prompts for three platforms. Builder choice still open."},
+{p:"Webcraft",v:"In the lab",d:"2026",t:"Block building in the browser — Mini Block World's spirit, web-native."},
+{p:"McOS Mobile",v:"Concept",d:"Roadmap",t:"No fake version numbers: it's a concept until it's real."},
+{p:"Doo-Doo Podcast",v:"Episodes 1–8",d:"Original run",t:"Eight episodes, complete run, from the Doo-Doo podcasts page."},
+{p:"Nova Cast",v:"Original run",d:"Nova era",t:"Browser talk for the Nova Browser era."},
+{p:"McTechLabs Podcast",v:"Original run",d:"Lab cast",t:"The lab narrating its own builds."}
+];
+var MAP9=[
+["Home","Hero, mission of peace, headline projects — this page's top."],
+["Try Products","The full catalogue above: every project, filterable."],
+["McOS Website","Now getmcos — accounts, downloads, activation, live."],
+["Try Nova","Was blank. Nova Browser now has a real entry + versions."],
+["MOCC","Was a 404. The .mocc samples are recorded in the library."],
+["Doo-Doo Podcasts","All three casts, plus the Raincoat Rescue game."],
+["Contact","Email as listed originally — with a working mail composer."],
+["Survey","Same spirit, honest sending: your mail app, no fake submit."],
+["Eclipse","Eclipse Protocol keeps its place in Projects + Library."]
+];
+
+function slugify(n){return n.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function projectBySlug(slug){for(var i=0;i<PROJECTS.length;i++)if(slugify(PROJECTS[i].name)===slug)return PROJECTS[i];return null}
+function renderProjectPage(p){
+ var idx=PROJECTS.indexOf(p),prev=PROJECTS[(idx-1+PROJECTS.length)%PROJECTS.length],next=PROJECTS[(idx+1)%PROJECTS.length];
+ var vers=VERSIONS.filter(function(v){return v.p===p.name});
+ var rel=PROJECTS.filter(function(x){return x.cat===p.cat&&x!==p}).slice(0,3);
+ if(rel.length<3)rel=rel.concat(PROJECTS.filter(function(x){return x!==p&&rel.indexOf(x)<0}).slice(0,3-rel.length));
+ var dl=p.link?'<a class="btn primary" href="'+p.link+'" target="_blank" rel="noopener">'+esc(p.linkT||"Open ↗")+'</a>'
+   :'<p><span class="status '+p.status+'">'+esc(p.st)+'</span></p><p>Not published yet — no public download link for this one yet (ask Jack) — the status above is the honest one. Check the Version Library entries below for where it stands.</p>';
+ el("projectPage").innerHTML=
+  '<a class="back" href="#projects">← All projects</a> &nbsp; <a class="back" href="#library">Version Library</a>'
+  +'<div class="pp-hero"><span class="tag">'+esc(p.cat.toUpperCase())+' · '+esc(p.ver)+'</span><h1>'+esc(p.name)+'</h1><p class="lede">'+esc(p.desc)+'</p>'
+  +'<div class="shot" role="img" aria-label="'+esc(p.name)+' preview panel"><div class="shotbar"><i></i><i></i><i></i></div><div class="shotbody"><b>'+esc(p.name)+'</b><span>Preview panel · '+esc(p.cat)+' · '+esc(p.ver)+' · '+esc(p.st)+'</span><br><span class="shotpill">'+esc(p.ver)+'</span></div></div>'
+  +'<div class="btns">'+(p.link?dl:'')+'<a class="btn" href="#library">All versions</a><a class="btn pink" href="#survey">Tell us what\'s next</a></div></div>'
+  +'<div class="pp-grid"><div class="pp-panel"><span class="kick">Version history</span><h2>'+esc(p.name)+' versions</h2>'
+  +(vers.length?'<div class="timeline">'+vers.map(function(v){return '<article class="vrow'+(v.pink?" pink":"")+'"><div class="vh"><h3>'+esc(v.p)+'</h3><span class="vv">'+esc(v.v)+'</span><span class="vd">'+esc(v.d)+'</span></div><p>'+esc(v.t)+'</p></article>'}).join("")+'</div>'
+               :'<p>No versions recorded yet.</p>')
+  +'</div><aside class="pp-panel"><span class="kick">Download / status</span><h2>Where it stands</h2><div class="pp-facts" style="margin-top:16px">'
+  +'<div class="pp-fact"><span>Latest</span><b>'+esc(p.ver)+'</b></div>'
+  +'<div class="pp-fact"><span>Status</span><b>'+esc(p.st)+'</b></div>'
+  +'<div class="pp-fact"><span>Family</span><b>'+esc(p.cat)+'</b></div>'
+  +'<div class="pp-fact"><span>Versions listed</span><b>'+vers.length+'</b></div></div>'
+  +'<div style="margin-top:18px">'+(p.link?dl:dl)+'</div></aside></div>'
+  +'<section style="padding-top:44px"><span class="kick">Keep exploring</span><h2 style="font-size:32px">More from the lab</h2><div class="related">'
+  +rel.map(function(r){return '<a class="rel" href="#/project/'+slugify(r.name)+'"><b>'+esc(r.name)+' →</b><span>'+esc(r.cat)+' · '+esc(r.ver)+' · '+esc(r.st)+'</span></a>'}).join("")
+  +'</div><div class="pp-nav"><a class="back" href="#/project/'+slugify(prev.name)+'">← '+esc(prev.name)+'</a><a class="back" href="#projects">All 26 projects</a><a class="back" href="#/project/'+slugify(next.name)+'">'+esc(next.name)+' →</a></div></section>';
+ document.title=p.name+" — Mc|Tech|Labs";
+}
+function route(){
+ var m=location.hash.match(/^#\/project\/([a-z0-9-]+)$/);
+ if(m){var p=projectBySlug(m[1]);if(p){document.body.classList.add("on-project");renderProjectPage(p);window.scrollTo(0,0);return}}
+ document.body.classList.remove("on-project");document.title="Mc|Tech|Labs — Build. Play. Peace.";
+ if(location.hash&&location.hash.length>1){var t=document.querySelector(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},30)}
+}
+window.addEventListener("hashchange",route);
+function el(id){return document.getElementById(id)}
+el("stProj").textContent=PROJECTS.length;el("stVer").textContent=VERSIONS.length;
+var mqItems=["McOS 2026.12.20.2","ARRO 4.1.1 · WAVE FALCON","McISLAND 1.0.1","McBOOT 1.0","McOS HOME 1.3","McOS LIVE SEASONS","NEON BAY","DOO-DOO & SPYROLL","BUILD · PLAY · PEACE ☮"];
+el("mq").innerHTML=(mqItems.concat(mqItems)).map(function(s){return "<span>"+s+" ✦</span>"}).join("");
+document.querySelectorAll(".wave").forEach(function(w){var h="";for(var i=0;i<22;i++){h+='<i style="height:'+(8+Math.round(Math.abs(Math.sin(i*1.3))*22))+'px;animation-delay:'+(i*0.07)+'s"></i>'}w.innerHTML=h});
+/* projects */
+var cats=["All"];PROJECTS.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+var curCat="All";
+function renderCats(){el("catFilters").innerHTML=cats.map(function(c){return '<button type="button" class="chip'+(c===curCat?" on":"")+'" data-cat="'+c+'">'+c+'</button>'}).join("");
+ el("catFilters").querySelectorAll("button").forEach(function(b){b.onclick=function(){curCat=b.dataset.cat;renderCats();renderProj()}})}
+function renderProj(){var list=PROJECTS.filter(function(p){return curCat==="All"||p.cat===curCat});
+ el("projGrid").innerHTML=list.map(function(p,i){return '<article class="proj" data-open="'+slugify(p.name)+'" tabindex="0" role="link" aria-label="Open '+p.name+' page" style="animation-delay:'+(i*0.04)+'s"><div class="top"><h3>'+p.name+'</h3><span class="ver '+p.cls+'">'+p.ver+'</span></div><p>'+p.desc+'</p><div class="meta"><span class="status '+p.status+'">'+p.st+'</span><span class="status">'+p.cat+'</span><span class="open">Open page →</span></div></article>'}).join("");
+ el("projGrid").querySelectorAll("[data-open]").forEach(function(c){function go(){location.hash="#/project/"+c.dataset.open}c.onclick=go;c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+ bindJumps()}
+renderCats();renderProj();
+/* library */
+var libProjects=["All projects"];VERSIONS.forEach(function(v){if(libProjects.indexOf(v.p)<0)libProjects.push(v.p)});
+var curLib="All projects";
+function renderSub(){var h="<h4>Version Library ▾</h4>"+libProjects.map(function(p){var n=p==="All projects"?VERSIONS.length:VERSIONS.filter(function(v){return v.p===p}).length;
+ if(p==="All projects")return '<button type="button" class="'+(p===curLib?"on":"")+'" data-p="'+p+'"><span>'+p+'</span><span class="n">'+n+'</span></button>';
+ return '<a href="#/project/'+slugify(p)+'"><span>'+p+'</span><span class="n">'+n+' →</span></a>'}).join("");
+ el("submenu").innerHTML=h;
+ el("submenu").querySelectorAll("button").forEach(function(b){b.onclick=function(){curLib=b.dataset.p;renderSub();renderTimeline()}})}
+function renderTimeline(){var q=el("vSearch").value.trim().toLowerCase();
+ var list=VERSIONS.filter(function(v){return (curLib==="All projects"||v.p===curLib)&&(!q||(v.p+" "+v.v+" "+v.t).toLowerCase().indexOf(q)>-1)});
+ el("timeline").innerHTML=list.length?list.map(function(v,i){return '<article class="vrow'+(v.pink?" pink":"")+'" style="animation-delay:'+Math.min(i*0.035,0.5)+'s"><div class="vh"><h3><a href="#/project/'+slugify(v.p)+'" style="text-decoration:none">'+v.p+' →</a></h3><span class="vv">'+v.v+'</span><span class="vd">'+v.d+'</span></div><p>'+v.t+'</p></article>'}).join("")
+ :'<div class="empty">No versions match “'+q+'” in '+curLib+'. Try a shorter search.</div>'}
+el("vSearch").addEventListener("input",renderTimeline);
+renderSub();renderTimeline();
+function bindJumps(){document.querySelectorAll("[data-jump]").forEach(function(a){a.onclick=function(){var p=a.dataset.jump;
+ if(libProjects.indexOf(p)>-1){curLib=p;el("vSearch").value="";renderSub();renderTimeline()}}})}
+bindJumps();
+/* original map */
+el("map9").innerHTML=MAP9.map(function(m){return '<div class="m9"><b>'+m[0]+' <span class="arrow">→</span></b><span>'+m[1]+'</span></div>'}).join("");
+/* survey + contact (honest mailto) */
+el("svFav").innerHTML=PROJECTS.map(function(p){return "<option>"+p.name+"</option>"}).join("");
+var speed="Fine";
+el("svSpeed").querySelectorAll("button").forEach(function(b){if(b.textContent===speed)b.classList.add("on");
+ b.onclick=function(){speed=b.textContent;el("svSpeed").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});updSurvey()}});
+function updSurvey(){var body="Mc|Tech|Labs survey\n\nFavourite project: "+el("svFav").value+"\nMcOS speed on my hardware: "+speed+"\nBuild next: "+(el("svNext").value||"—");
+ el("svSend").href="mailto:Cookingwithcurry@gmail.com?subject="+encodeURIComponent("Mc|Tech|Labs Survey")+"&body="+encodeURIComponent(body)}
+["svFav","svNext"].forEach(function(id){el(id).addEventListener("input",updSurvey)});updSurvey();
+function updContact(){el("ctSend").href="mailto:Cookingwithcurry@gmail.com?subject="+encodeURIComponent("[Mc|Tech|Labs] "+el("ctTopic").value)+"&body="+encodeURIComponent(el("ctMsg").value||"Hey Mc|Tech|Labs…")}
+["ctTopic","ctMsg"].forEach(function(id){el(id).addEventListener("input",updContact)});updContact();
+el("ctCopy").onclick=function(){var t=el("ctMsg").value||"Hey Mc|Tech|Labs…";
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){el("ctNote").textContent="Copied — paste it into any email to Cookingwithcurry@gmail.com."})};
+/* reveal */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08}):null;
+document.querySelectorAll(".reveal").forEach(function(s){if(io)io.observe(s)});setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(s){s.classList.add("in")})},1600);
+var NEWS=[
+{d:"2026-12-22",t:"New Mc|Tech|Labs site launches",p:"Rebuilt from the original Google Sites: all 26 projects, a Version Library with a submenu per project, and a separate page for every project. Same yellow/black/pink, better everything.",slug:""},
+{d:"2026-12-22",t:"Arro 4.1.1 — Taskbar Falcon Fix",p:"Published to stable. The Wave Falcon logo now recolors in the Windows taskbar and shortcuts too, pinned icons included. 4.1.0 and 4.0.0 stay as rollback.",slug:"arro-browser"},
+{d:"2026-12-22",t:"McIsland 1.0.1",p:"Dynamic Island for Windows — music, timer, battery, weather, clipboard — with the clipping fix so nothing is half cut off. Not published externally yet.",slug:"mcisland"},
+{d:"2026-12-22",t:"McBoot 1.0.0",p:"Change your Windows boot logo + spinner to the smooth McOS badge animation. Easy Auto, no blue Secure Boot screen, Restore included. Test on your own PC first — not published yet.",slug:"mcboot"},
+{d:"2026-12-22",t:"McOS Live 1.1.0 Seasons",p:"All 29 wallpapers live across every season, designs unchanged. Auto-season is opt-in and off by default, so regular users don't get mad. Not published yet.",slug:"mcos-live"},
+{d:"2026-12-21",t:"McOS 2026.12.20.2 on getmcos",p:"GRUB out of the normal boot path, hold-power menu, folded-ribbon logo everywhere, Roblox in the Store. Download at getmcos; the /linux OTA feed is still 1.17.0.",slug:"mcos-on-linux"}
+];
+el("newsGrid").innerHTML=NEWS.map(function(n){return '<article class="post"><time>'+n.d+'</time><h3>'+esc(n.t)+'</h3><p>'+esc(n.p)+'</p>'+(n.slug?'<p style="margin-top:14px"><a class="go" href="#/project/'+n.slug+'">Open project page →</a></p>':'')+'</article>'}).join("");
+route();
+</script>
+</body>
+</html>
